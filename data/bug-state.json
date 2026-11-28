@@ -293,6 +293,12 @@
   "open": true,
   "severity": "S3"
  },
+ "2037456": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
  "2038065": {
   "assigned": false,
   "fix_tags": [],
@@ -1380,7 +1386,7 @@
   "severity": "S3"
  },
  "2091493": {
-  "assigned": false,
+  "assigned": true,
   "fix_tags": [],
   "open": true,
   "severity": "S4"
@@ -1510,7 +1516,7 @@
  "2094590": {
   "assigned": true,
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "--"
  },
  "2094782": {
@@ -1743,5 +1749,23 @@
   "fix_tags": [],
   "open": true,
   "severity": "S4"
+ },
+ "2098659": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
+ "2098751": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S4"
+ },
+ "2098846": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
  }
 }

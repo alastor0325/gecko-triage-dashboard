@@ -15823,5 +15823,189 @@
   "started_at": "2026-11-27T16:00:36+00:00",
   "team": "media",
   "title": "Laced Matroska audio has gaps (crackling) when the media element is routed through createMediaElementSource"
+ },
+ {
+  "agent_version": "23ad5535",
+  "asked": [],
+  "blocks_add": [],
+  "bug_id": 2098751,
+  "comment": "Jonathan Kew already has a needinfo from comment 1, so this bug waits on him. This is a regression on esr153. Release 161, Beta 162 and Nightly 163 are not affected. The status flag says esr115 is affected, but the esr115 history shows no landing of the regressing change.\n\n**Analysis**\n\nThe regressing change landed on esr153 on 2026-11-27. It changes `nsBidiPresUtils::TraverseFrames` in [nsBidiPresUtils.cpp](https://searchfox.org/firefox-main/rev/ac1fc4756876469bc1ea6f7e610c3c240cb14a26/layout/base/nsBidiPresUtils.cpp#1181). The WebVTT code in `dom/media/webvtt` did not change on esr153 in this period.\n\nThe screenshots in comment 0 show the symptom. In the reference, the right-to-left line \"\u05e9\u05dc\u05d5\u05dd!\" is at the right edge of the video. In the test, that line is at the left edge. The line \"Hello!\" is at the same position in both images. Thus the second line of the cue gets a left-to-right direction.\n\nA probable explanation: Beta 162 and Nightly 163 have the same change, and they also have bug 1558431 and bug 2060917. esr153 has neither of these two fixes. Without bug 2060917, the WebVTT code applies `unicode-bidi: plaintext` after the first layout of the cue. A second reflow then runs the changed branch of `TraverseFrames`. Without bug 1558431, `nsIFrame::WritingModeForLine` uses `GetFrameBaseLevel`, which can take the level of the previous line.\n\nA test run on esr153 with the bug 1558431 change can confirm this explanation. The cause is in layout code, so this bug moves to Core :: Layout: Text and Fonts. The triage tools could not read the CI log, so this comment does not list the other failing WebVTT tests of that job.",
+  "comment_count": 3,
+  "decision": "wrong_component",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-11-27T20:24:22Z",
+  "fix_tags": [],
+  "issue_type": "video-rendering",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": "Core :: Layout: Text and Fonts",
+  "needinfo": [],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-11-28T16:12:18Z",
+  "priority": null,
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261128-160033-1b20a5",
+  "security_hold": false,
+  "see_also_add": [
+   1558431,
+   2060917
+  ],
+  "severity": null,
+  "source": "daily",
+  "started_at": "2026-11-28T16:00:33+00:00",
+  "team": "media",
+  "title": "Perma esr153 /webvtt/rendering/cues-with-video/processing-model/bidi/start_alignment.html | Testing http://web-platform.test:8000/webvtt/rendering/cues-with-video/processing-model/bidi/start_alignment.html == http://web-platform.test | single tracking bug"
+ },
+ {
+  "agent_version": "23ad5535",
+  "asked": [
+   "pref reset",
+   "media profile",
+   "about:support",
+   "reproducing sound"
+  ],
+  "blocks_add": [
+   1951155
+  ],
+  "bug_id": 2098846,
+  "comment": "Thanks for the report.\n\n**Analysis**\n\n`media.cubeb.wasapi-raw` = 0 is the default value. `media.cubeb.backend` = winmm is not a default. It sends audio through the old WinMM backend in place of WASAPI. This bug is tracked under the audio crackling meta bug 1951155.\n\n**Next steps**\n\n@al0305, could you please do these steps?\n\n1. Open `about:config`.\n2. Search for `media.cubeb.backend`, then click the delete button for it.\n3. Close every Firefox window, then start Firefox again.\n\nIf the problem continues after the reset:\n\nPlease capture a profile:\n\n1. Open `about:logging`.\n2. Under **Log module selection**, choose **\"Media playback\"** in the **Logging preset:** drop-down.\n3. Under **Logging output**, select **\"Logging to the Firefox Profiler\"**.\n4. Click **Start Logging**.\n5. Reload the page. Then do the steps that show the problem.\n6. Click **Stop Logging**. The profile opens in the Firefox Profiler.\n7. Click **Upload Local Profile**. This is the share button.\n8. Copy the share URL. Add it to this bug.\n\nThe [instruction video](https://www.loom.com/share/24ea3a8e3a054c478de94643a0ea8620?sid=87b0ffaa-c4ea-43ce-8107-639f24b747a8) shows these steps.\n\nAlso attach the text of `about:support` to this bug. Click \"Copy text to clipboard\" on that page, then paste it in a comment.\n\nAlso give one site or sound that causes the distortion every time.",
+  "comment_count": 2,
+  "decision": "needs_info",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-11-28T07:53:18Z",
+  "fix_tags": [],
+  "issue_type": "audio-output",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": null,
+  "needinfo": [
+   {
+    "name": null,
+    "nick": "al0305",
+    "role": "reporter"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-11-28T16:12:32Z",
+  "priority": "P3",
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261128-160033-27de38",
+  "security_hold": false,
+  "see_also_add": [],
+  "severity": "S3",
+  "source": "daily",
+  "started_at": "2026-11-28T16:00:33+00:00",
+  "team": "media",
+  "title": "The latest Realtek driver for the ASRock B550 Phantom Gaming 4 causes audio distortion when Firefox is playing sound."
+ },
+ {
+  "agent_version": "23ad5535",
+  "asked": [],
+  "blocks_add": [],
+  "bug_id": 2037456,
+  "comment": "Thanks, qazowo, for the retests and the new logs.\n\n**Analysis**\n\nThe full browser hang is gone since Firefox 152, as comments 26 to 31 confirm. Bug 2024498 removed the wait of the parent main thread in `audioipc2_server_new_client`. That wait is the frame in the crash report of comment 18.\n\nThe microphone failure in comment 31 has a different cause. The content process log in attachment 9692599 shows that the failing `getUserMedia()` calls ask for `deviceId: { exact: \"default\" }`. Firefox gives each microphone a hashed id, and no microphone has the id \"default\". So the constraint matches no device, and `SelectSettings` in [MediaManager.cpp](https://searchfox.org/firefox-main/rev/ac1fc4756876469bc1ea6f7e610c3c240cb14a26/dom/media/MediaManager.cpp#1402) rejects the call with `OverconstrainedError`. The calls that work ask for the real id of the MacBook Air Microphone. The parent log shows that cubeb opened each microphone stream that the page started.\n\nThe page sends \"default\" after a page load and after a channel switch. It sends the real id after a click on its microphone button. The log does not explain why the microphone keeps working after 3 to 5 cycles. Comment 31 links the failures of comments 26 to 30 to the same error. This part looks like a site compatibility problem on kookapp.cn. A new report in Web Compatibility :: Site Reports, with a link to this bug, is the correct place for it.\n\nThe cubeb part of comment 0 stays open. In the sample of comment 0, the CoreAudio IO thread is in `audiounit_output_callback`. There, it waits in `Completion::wait` for the data callback reply from the content process. This wait has no timeout ([rpccore.rs](https://searchfox.org/firefox-main/rev/ac1fc4756876469bc1ea6f7e610c3c240cb14a26/third_party/rust/audioipc2/src/rpccore.rs#40), [server.rs](https://searchfox.org/firefox-main/rev/ac1fc4756876469bc1ea6f7e610c3c240cb14a26/third_party/rust/audioipc2-server/src/server.rs#270)). At the same time, the AudioIPC server RPC thread is blocked in `AudioUnitInitialize` of the VoiceProcessingIO unit ([mod.rs](https://searchfox.org/firefox-main/rev/ac1fc4756876469bc1ea6f7e610c3c240cb14a26/third_party/rust/cubeb-coreaudio/src/backend/mod.rs#4386)).\n\nThis lock cycle is probable, not proven, because nobody captured the content process stack during the hang. Bug 1993405 is a related macOS hang in the voice processing setup. Bug 2034333 tracks slow cubeb calls on the AudioIPC server loop.\n\n**Next steps**\n\nMatthew, could you please look at the data callback wait in the sample of comment 0? The open question is whether this wait needs a timeout, or whether bug 2034333 covers this case.",
+  "comment_count": 32,
+  "decision": "analyzed",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-05-06T13:47:44Z",
+  "fix_tags": [],
+  "issue_type": "stall-freeze",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": null,
+  "needinfo": [
+   {
+    "name": "Matthew Gregan",
+    "nick": "kinetik",
+    "role": "other"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-11-28T16:12:44Z",
+  "priority": null,
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261128-160033-73c283",
+  "security_hold": false,
+  "see_also_add": [
+   2024498,
+   2034333
+  ],
+  "severity": null,
+  "source": "daily",
+  "started_at": "2026-11-28T16:00:33+00:00",
+  "team": "media",
+  "title": "macOS Hang: Deadlock in CoreAudio/cubeb during AudioUnitInitialize (triggered by WebRTC on kookapp.cn)"
+ },
+ {
+  "agent_version": "23ad5535",
+  "asked": [
+   "Graphics profile",
+   "mozregression range"
+  ],
+  "blocks_add": [
+   1954546
+  ],
+  "bug_id": 2098659,
+  "comment": "Thanks for the detailed report and the about:support.\n\n**Analysis**\n\nThe attached about:support shows \"WebRender (Software D3D11)\" as the compositor. The WebRender blocklist blocks the Intel driver 31.0.101.4032 (bug 1970532), so Firefox draws the page on the CPU at 2880x1800. Because of this, the hardware acceleration checkbox does not change the compositor on this machine. The blocklist landed in May 2026, so it is not new in Firefox 161.\n\n**Next steps**\n\nAndrea, could you please record a profile while the problem occurs? The profile shows if the compositor causes the lost frames. Choose the \"Graphics\" preset in place of \"Media playback\" in step 2.\n\nPlease capture a profile:\n\n1. Open `about:logging`.\n2. Under **Log module selection**, choose **\"Media playback\"** in the **Logging preset:** drop-down.\n3. Under **Logging output**, select **\"Logging to the Firefox Profiler\"**.\n4. Click **Start Logging**.\n5. Reload the page. Then do the steps that show the problem.\n6. Click **Stop Logging**. The profile opens in the Firefox Profiler.\n7. Click **Upload Local Profile**. This is the share button.\n8. Copy the share URL. Add it to this bug.\n\nThe [instruction video](https://www.loom.com/share/24ea3a8e3a054c478de94643a0ea8620?sid=87b0ffaa-c4ea-43ce-8107-639f24b747a8) shows these steps.\n\nAndrea, could you please also find the Firefox version where the problem started? The range shows which change causes it.\n\nPlease find the regression range with mozregression:\n\n1. Install it from https://mozilla.github.io/mozregression/.\n2. Run it with the first known bad and the last known good versions.\n3. Follow the steps that show the problem on each build it opens.\n4. Paste the final \"pushlog\" link into this bug.",
+  "comment_count": 2,
+  "decision": "needs_info",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-11-27T16:50:04Z",
+  "fix_tags": [],
+  "issue_type": "performance",
+  "issue_type_note": null,
+  "keywords_add": [
+   "regression"
+  ],
+  "move_to": null,
+  "needinfo": [
+   {
+    "name": "Andrea",
+    "nick": "excelsaga83",
+    "role": "reporter"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-11-28T16:12:58Z",
+  "priority": "P3",
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261128-160033-830c3c",
+  "security_hold": false,
+  "see_also_add": [
+   1970532
+  ],
+  "severity": "S3",
+  "source": "daily",
+  "started_at": "2026-11-28T16:00:33+00:00",
+  "team": "media",
+  "title": "Twitch 60fps playback drops to 30fps in native fullscreen when logged in and chat sidebar is collapsed"
  }
 ]
