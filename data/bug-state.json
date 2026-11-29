@@ -1765,7 +1765,7 @@
  "2098846": {
   "assigned": false,
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S3"
  }
 }
