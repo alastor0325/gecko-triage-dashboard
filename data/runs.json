@@ -16208,104 +16208,75 @@
  },
  {
   "agent_version": "a2141816",
-  "asked": [
-   "media/graphics profile",
-   "about:support",
-   "regression range"
-  ],
+  "asked": [],
   "blocks_add": [],
   "bug_id": 2099051,
-  "comment": "Thanks for the report and the video.\n\n**Analysis**\n\nThe flicker shows in Nightly 163 and not in Beta, so this looks like a recent Nightly regression. An earlier Nightly green-frame problem, bug 2084846, was fixed on 2026-10-22, before this build.\n\n**Next steps**\n\n@theraptor01, could you please do the capture below on a Twitch stream or a YouTube preview that flickers? In the drop-down of step 2, the \"Graphics\" preset can replace \"Media playback\", because the flicker can come from the compositor.\n\nPlease capture a profile:\n\n1. Open `about:logging`.\n2. Under **Log module selection**, choose **\"Media playback\"** in the **Logging preset:** drop-down.\n3. Under **Logging output**, select **\"Logging to the Firefox Profiler\"**.\n4. Click **Start Logging**.\n5. Reload the page. Then do the steps that show the problem.\n6. Click **Stop Logging**. The profile opens in the Firefox Profiler.\n7. Click **Upload Local Profile**. This is the share button.\n8. Copy the share URL. Add it to this bug.\n\nThe [instruction video](https://www.loom.com/share/24ea3a8e3a054c478de94643a0ea8620?sid=87b0ffaa-c4ea-43ce-8107-639f24b747a8) shows these steps.\n\n@theraptor01, could you please paste the full text of `about:support` from Nightly into this bug?\n\nPlease find the regression range with mozregression:\n\n1. Install it from https://mozilla.github.io/mozregression/.\n2. Run it with the first known bad and the last known good versions.\n3. Follow the steps that show the problem on each build it opens.\n4. Paste the final \"pushlog\" link into this bug.",
+  "comment": null,
   "comment_count": null,
-  "decision": "needs_info",
+  "decision": "skipped",
   "dupe_of": null,
   "error": false,
   "filed": "2026-11-29T18:55:02Z",
   "fix_tags": [],
-  "issue_type": "video-rendering",
+  "issue_type": null,
   "issue_type_note": null,
-  "keywords_add": [
-   "regression"
-  ],
+  "keywords_add": [],
   "move_to": null,
-  "needinfo": [
-   {
-    "name": null,
-    "nick": "theraptor01",
-    "role": "reporter"
-   }
-  ],
+  "needinfo": [],
   "needinfo_cleared": 0,
   "other_bugs": [],
-  "outcome": "awaiting review",
+  "outcome": "skipped",
   "pending_actions": null,
   "posted": false,
   "posted_at": null,
-  "priority": "P2",
+  "priority": null,
   "regressed_by_add": [],
   "rejected": false,
   "resolution": null,
-  "run_id": "local-20261130-160106-2608eb",
+  "run_id": "local-20261130-203524-653e32",
   "security_hold": false,
   "see_also_add": [],
-  "severity": "S3",
+  "severity": null,
   "source": "daily",
-  "started_at": "2026-11-30T16:01:06+00:00",
+  "started_at": "2026-11-30T20:35:24+00:00",
   "team": "media",
   "title": "Firefox Nightly flickers especially when loading/reloading stream/video on Twitch"
  },
  {
   "agent_version": "a2141816",
-  "asked": [
-   "MediaControl log capture",
-   "mozregression range"
-  ],
+  "asked": [],
   "blocks_add": [],
   "bug_id": 2099154,
-  "comment": "Thanks for the clear steps and the screenshot.\n\n**Analysis**\n\nThe probable cause is the change of bug 2039193, which landed on 2026-09-23 for Firefox 158. No bisection confirms it yet. The change is in `MediaHardwareKeysEventSourceMacMediaCenter::SetPositionState` in [MediaHardwareKeysEventSourceMacMediaCenter.mm](https://searchfox.org/firefox-main/rev/9524b5d509db43918c44aec3edaf5b9e09fc6a04/widget/cocoa/MediaHardwareKeysEventSourceMacMediaCenter.mm#281). When this function gets an empty position state, it now removes the duration, the elapsed time and the playback rate from Now Playing. Before, the backend ignored an empty state and kept the last timeline.\n\nThis matches the screenshot. The title, the artist, the artwork and the pause button stay, and only the two times show \"--:--\".\n\nThree paths can send an empty state while the video plays:\n\n1. The page clears its own position state. `MediaStatusManager::UpdatePositionState` in [MediaStatusManager.cpp](https://searchfox.org/firefox-main/rev/9524b5d509db43918c44aec3edaf5b9e09fc6a04/dom/media/mediacontrol/MediaStatusManager.cpp#475) forwards the empty value and does not fall back to the state of the media element.\n2. The media element has no finite duration yet, for example a MediaSource before the page sets the duration ([HTMLMediaElement.cpp](https://searchfox.org/firefox-main/rev/9524b5d509db43918c44aec3edaf5b9e09fc6a04/dom/media/mediaelement/HTMLMediaElement.cpp#464)).\n3. More than one media element reports a state, and `GuessedPositionState` in [MediaPlaybackStatus.cpp](https://searchfox.org/firefox-main/rev/9524b5d509db43918c44aec3edaf5b9e09fc6a04/dom/media/mediacontrol/MediaPlaybackStatus.cpp#251) then returns an empty state.\n\nThe media element sends its state again only on play, pause, the start of a seek and a rate change. It does not send it when a seek completes or when the duration becomes known. Thus an empty state that comes just after a seek stays until the next play, pause or seek. Bug 2065128 shows the same sequence on YouTube with the Windows media controls.\n\nA probable fix direction: fall back to the state of the media element when the page clears its state. Also send the state again when the duration becomes known and when a seek completes.\n\nStephen, could you please look at this, as the author of the change in bug 2039193?\n\n**Next steps**\n\nSaponite, could you please record a log while the problem happens? Before **Start Logging**, add `MediaControl:5` to the list of log modules.\n\nPlease capture a profile:\n\n1. Open `about:logging`.\n2. Under **Log module selection**, choose **\"Media playback\"** in the **Logging preset:** drop-down.\n3. Under **Logging output**, select **\"Logging to the Firefox Profiler\"**.\n4. Click **Start Logging**.\n5. Reload the page. Then do the steps that show the problem.\n6. Click **Stop Logging**. The profile opens in the Firefox Profiler.\n7. Click **Upload Local Profile**. This is the share button.\n8. Copy the share URL. Add it to this bug.\n\nThe [instruction video](https://www.loom.com/share/24ea3a8e3a054c478de94643a0ea8620?sid=87b0ffaa-c4ea-43ce-8107-639f24b747a8) shows these steps.\n\nSaponite, could you please also find the regression range?\n\nPlease find the regression range with mozregression:\n\n1. Install it from https://mozilla.github.io/mozregression/.\n2. Run it with the first known bad and the last known good versions.\n3. Follow the steps that show the problem on each build it opens.\n4. Paste the final \"pushlog\" link into this bug.",
-  "comment_count": null,
-  "decision": "needs_info",
+  "comment": "Thanks for the 157 and 158 logs. They confirm the regression range: 157.0 works and 158.0 fails.\n\n**Analysis**\n\nBoth parent process MediaControl logs show the same sequence after each play or seek. First a guessed position state arrives from the video element (`duration=135.601`). Then, 20 to 120 ms later, \"Update position state for context N\" comes, followed by \"Set PositionState, Nothing\". No \"Clear guessed position state\" line appears, so a second media element or a non-finite duration does not cause it.\n\nThe probable trigger is that YouTube calls `navigator.mediaSession.setPositionState()` with an empty dictionary. Per the Media Session spec, this clears the declared state ([MediaSession.cpp](https://searchfox.org/firefox-main/rev/d1313403a14814ffd4a0b1625b65ab6abd27d558/dom/media/mediasession/MediaSession.cpp#180)). The content process log was not attached, so this step comes from the code, not from a log.\n\n`MediaStatusManager::UpdatePositionState` then sends this empty value to the platform as is ([MediaStatusManager.cpp](https://searchfox.org/firefox-main/rev/d1313403a14814ffd4a0b1625b65ab6abd27d558/dom/media/mediacontrol/MediaStatusManager.cpp#488)). The other notify paths use `GetCurrentPositionState()`, which falls back to the guessed state of the element when the declared state is missing ([MediaStatusManager.cpp](https://searchfox.org/firefox-main/rev/d1313403a14814ffd4a0b1625b65ab6abd27d558/dom/media/mediacontrol/MediaStatusManager.cpp#563-572)).\n\nThe 157 log also sends \"Nothing\" after each seek. In 157, `MediaHardwareKeysEventSourceMacMediaCenter::SetPositionState` ignored an empty state, so the last values stayed. Since the change in bug 2039193 (landed 2026-09-23, Firefox 158), an empty state removes the duration, elapsed time and rate keys ([MediaHardwareKeysEventSourceMacMediaCenter.mm](https://searchfox.org/firefox-main/rev/d1313403a14814ffd4a0b1625b65ab6abd27d558/widget/cocoa/MediaHardwareKeysEventSourceMacMediaCenter.mm#299-305)). The title and artist stay, which matches the screenshot. The intermittent part also fits: each play, pause or seek shows correct values for a short time, then the empty state removes them.\n\nThe probable cause is the change in bug 2039193, from the 157/158 comparison and the logs. Nobody bisected it. The Cocoa behavior is correct when no position state exists at all, so the fault is in the media control code.\n\n**Fix direction**\n\nIn `MediaStatusManager::UpdatePositionState`, send `GetCurrentPositionState()` in place of the raw `aState`. A page that clears its declared state then falls back to the guessed state of the element. When the duration is not finite, the guessed state is already empty, so the goal of bug 2039193 still holds. A test can go in `browser_media_control_position_state.js`. Other platforms can get the same empty state, but nobody checked whether they clear their timelines.\n\nStephen has the open question from comment 4. These findings answer it: YouTube ends up with no declared state after a seek, and Firefox does not fall back to the guessed state.",
+  "comment_count": 8,
+  "decision": "analyzed",
   "dupe_of": null,
   "error": false,
   "filed": "2026-11-30T10:32:22Z",
   "fix_tags": [],
   "issue_type": "other",
-  "issue_type_note": "OS media control position display",
+  "issue_type_note": "OS media widget position state",
   "keywords_add": [
    "regression"
   ],
   "move_to": null,
-  "needinfo": [
-   {
-    "name": "saponite",
-    "nick": "kostja10768",
-    "role": "reporter"
-   },
-   {
-    "name": "Not active! Use [email] instead!",
-    "nick": "spohl",
-    "role": "other"
-   }
-  ],
+  "needinfo": [],
   "needinfo_cleared": 0,
   "other_bugs": [],
-  "outcome": "awaiting review",
+  "outcome": "posted",
   "pending_actions": null,
-  "posted": false,
-  "posted_at": null,
+  "posted": true,
+  "posted_at": "2026-11-30T20:42:46Z",
   "priority": "P2",
   "regressed_by_add": [],
   "rejected": false,
   "resolution": null,
-  "run_id": "local-20261130-160106-468f41",
+  "run_id": "local-20261130-203524-e161e8",
   "security_hold": false,
-  "see_also_add": [
-   2039193,
-   2065128
-  ],
+  "see_also_add": [],
   "severity": "S3",
   "source": "daily",
-  "started_at": "2026-11-30T16:01:06+00:00",
+  "started_at": "2026-11-30T20:35:24+00:00",
   "team": "media",
   "title": "[macOS] Now Playing widget shows \"--:--\" instead of position/duration for YouTube after seeking, since Firefox 160"
  }
