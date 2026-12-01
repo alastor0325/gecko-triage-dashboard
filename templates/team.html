@@ -413,7 +413,7 @@ function overview() {
 }
 function shown() {
   const q = state.q.trim().toLowerCase();
-  const text = b => `${b.bug_id} ${b.title} ${b.tags.join(" ")} ${b.run.outcome ?? ""} ${runLabel(b.run)} ${(b.fix?.tags ?? []).map(t => Object.values(DATA.fix_labels[t]).join(" ")).join(" ")} ${b.run.needinfo.map(ni => niLabel(ni) || "").join(" ")}`.toLowerCase();
+  const text = b => `${b.bug_id} ${titleOf(b)} ${b.tags.join(" ")} ${b.run.outcome ?? ""} ${runLabel(b.run)} ${(b.fix?.tags ?? []).map(t => Object.values(DATA.fix_labels[t]).join(" ")).join(" ")} ${b.run.needinfo.map(ni => niLabel(ni) || "").join(" ")}`.toLowerCase();
   const matches = b => (!state.issue || b.run.issue_type === state.issue) && (!q || text(b).includes(q));
   return periodBugs().filter(matches)
     .sort((a, b) => b.run.started_at.localeCompare(a.run.started_at));
@@ -447,12 +447,14 @@ function changes(r) {
   return `<dl class="changes">${all.map(([k, v, harm]) => `<dt${harm ? ' class="harm"' : ""}>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
 }
 
+// A security bug keeps no title in the data; the page marks it in place of the title.
+const titleOf = b => b.security ? "Security bug: title and analysis hidden" : b.title;
 function railItem(b) {
   const c = b.run.category;
   return `<li><button type="button" class="rail-item${b.bug_id === state.bug ? " is-active" : ""}" data-bug="${b.bug_id}">
     <span class="rail-row1"><span class="rail-id">${b.bug_id}</span>${state.cat === "all" || c === "close" ? `<span class="rail-cat k-${b.run.label_kind}">${esc(runLabel(b.run))}</span>` : ""}
       <span class="rail-tags">${tags(b.tags, t => TAGS[t].rail)}${fixTag(b, "short")}</span></span>
-    <span class="rail-title">${esc(b.title)}</span></button>${bug(b.bug_id, "bug-link rail-link")}</li>`;
+    <span class="rail-title">${esc(titleOf(b))}</span></button>${bug(b.bug_id, "bug-link rail-link")}</li>`;
 }
 
 // The list in day groups, newest first, each under a header with its bug count.
@@ -479,7 +481,7 @@ function card(b, index, total) {
       ${cardId(b)}
       <span class="pos"><button type="button" data-step="-1" aria-label="Previous bug">↑</button>bug ${index + 1} of ${total}<button type="button" data-step="1" aria-label="Next bug">↓</button></span>
     </div>
-    <h2 class="card-title">${esc(b.title)}</h2>
+    <h2 class="card-title">${esc(titleOf(b))}</h2>
     ${cardBody(b)}`;
 }
 // What the card shows under its title: the filing, any notice, and the bot's timeline:
@@ -498,10 +500,11 @@ function cardBody(b) {
     "rejected but posted": () => "This run was rejected, but some of its actions were applied in Hackbot. Check the bug for a second comment.",
   };
   const notice = e => e.warning ? `<p class="notice">${esc(NOTICES[e.warning](e))}</p>` : "";
+  const security = b.security ? `<p class="notice">This is a security bug. gecko-triage triaged it and put it in a security group, so this page does not show its title or analysis.</p>` : "";
   const entry = e => `<li><div class="when">${esc(dayLabel(e.started_at))} ${time(e.started_at)} · ${esc(e.decision)} · ${esc(e.issue_type)}${source(e)}${e.agent_version ? ` · agent ${esc(e.agent_version)}` : ""}${outcome(e)}</div>${changes(e)}
     ${e.comment_html ? `<div class="comment">${e.comment_html}</div>` : ""}</li>`;
   return `${b.filed ? `<p class="card-meta">Filed ${date(b.filed)} · ${waited(b.filed, b.first_run)}</p>` : ""}
-    ${b.runs.map(notice).filter(Boolean).join("")}
+    ${security}${b.runs.map(notice).filter(Boolean).join("")}
     <ol class="timeline">${b.runs.map(entry).join("")}</ol>`;
 }
 
@@ -577,7 +580,7 @@ function calPanel(w) {
     const row = b => {
       const open = state.calBug === b.bug_id;
       return `<li class="k-${k}"><button type="button" class="cal-bug${open ? " is-open" : ""}" data-cal-bug="${b.bug_id}" aria-expanded="${open}" aria-controls="calcard-${b.bug_id}">
-        <span class="id">${b.bug_id}</span><span class="t">${esc(b.title)}</span>${fixTag(b, "short")}</button>
+        <span class="id">${b.bug_id}</span><span class="t">${esc(titleOf(b))}</span>${fixTag(b, "short")}</button>
         ${open ? `<div class="cal-card" id="calcard-${b.bug_id}">${cardId(b)}${cardBody(b)}</div>` : ""}</li>`;
     };
     if (!list.length) return "";

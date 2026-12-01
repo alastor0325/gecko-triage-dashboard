@@ -61,12 +61,15 @@ def all_named(records: list[dict]) -> set[int]:
 ID_MARGIN = 100_000
 
 
-def hidden_bugs(named: set[int], visible: set[int], own: set[int]) -> set[int]:
+def hidden_bugs(
+    named: set[int], visible: set[int], own: set[int], security: set[int] = frozenset()
+) -> set[int]:
     """The named bugs to take out: every one an anonymous read cannot see, except numbers
-    too high to be a bug. Bugzilla answers the same for a restricted and a missing bug, so
-    a missing bug is hidden too, which can only hide too much."""
+    too high to be a bug and the bugs a run put in a security group, which the page lists
+    by number. Bugzilla answers the same for a restricted and a missing bug, so a missing
+    bug is hidden too, which can only hide too much."""
     ceiling = max(own, default=0) + ID_MARGIN
-    return {b for b in named - visible if b <= ceiling}
+    return {b for b in named - visible - security if b <= ceiling}
 
 
 def redact_text(text: str, hidden: set[int]) -> str:

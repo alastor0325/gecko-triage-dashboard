@@ -76,3 +76,7 @@ def test_see_also_is_checked_and_redacted():
     assert {1999901, 1445470} <= restricted.named_bugs(r)
     (out,) = restricted.redact_all([r], hidden={1999901})
     assert out["see_also_add"] == [1445470, "https://example.org/x"]
+
+
+def test_a_security_bug_is_not_hidden():
+    assert restricted.hidden_bugs({1, 2}, visible=set(), own={1}, security={1}) == {2}

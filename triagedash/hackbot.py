@@ -19,7 +19,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from . import store
-from .summary import is_public, parse_summary
+from .summary import admitted_meta, parse_summary
 from .teams import team_for_component
 
 DEFAULT_URL = "https://hackbot-api.moz.tools"
@@ -249,12 +249,13 @@ def summary_of(doc: dict) -> dict:
 
 
 def records(docs: list[dict], metas: dict, users: dict, reviews: dict) -> list[dict]:
-    """The records of every downloaded run on a public bug. `store.shown` then keeps the
-    runs of a shown team that it does not hide."""
+    """The records of every downloaded run on a public bug, and of every security run,
+    which needs no bug data. `store.shown` then keeps the runs of a shown team that it
+    does not hide."""
     out = []
     for doc in docs:
-        meta = metas.get(bug_of(doc))
-        if meta is None or not is_public(meta):
+        meta = admitted_meta(summary_of(doc), metas.get(bug_of(doc)))
+        if meta is None:
             continue
         out.append(to_record(doc, meta, users, reviews.get(doc["run"]["run_id"])))
     return out

@@ -242,6 +242,8 @@ def test_a_run_that_adds_a_security_group_keeps_no_text(meta):
     r = parse(make_summary(changes=changes, comment="the crash is in X"), meta)
     assert r["security_hold"] is True
     assert (r["comment"], r["asked"], r["severity"], r["needinfo"]) == (None, [], None, [])
+    assert (r["title"], r["filed"]) == (None, None)
+    assert parse(make_summary(security_group="core-security"), meta)["security_hold"] is True
     assert parse(make_summary(), meta)["security_hold"] is False
     removed = make_summary(changes={"groups": {"remove": ["core-security"]}})
     assert parse(removed, meta)["security_hold"] is False
@@ -275,3 +277,23 @@ def test_parse_counts_cleared_flags(meta):
     assert r["needinfo_cleared"] == 2
     assert len(r["needinfo"]) == 1
     assert parse(make_summary(), meta)["needinfo_cleared"] == 0
+
+
+def test_a_security_run_is_found_by_its_findings_or_its_update():
+    from triagedash.summary import is_security_run
+
+    assert is_security_run(make_summary(security_group="core-security"))
+    assert is_security_run(make_summary(changes={"groups": {"add": ["core-security"]}}))
+    assert not is_security_run(make_summary())
+    assert not is_security_run(make_summary(security_group=None))
+
+
+def test_the_meta_a_run_is_ingested_with(meta):
+    from triagedash.summary import admitted_meta
+
+    secure = make_summary(security_group="core-security")
+    assert admitted_meta(make_summary(), meta) == meta
+    assert admitted_meta(make_summary(), {**meta, "groups": ["core-security"]}) is None
+    assert admitted_meta(make_summary(), None) is None
+    assert admitted_meta(secure, None) == {}
+    assert admitted_meta(secure, meta) == {}

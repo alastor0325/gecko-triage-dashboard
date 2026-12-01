@@ -182,3 +182,13 @@ def test_team_for_component():
     assert team_for_component("Core", "SQLite and Embedded Database Bindings") is None
     assert team_for_component("Firefox", "Web Audio") is None
     assert team_for_component(None, None) is None
+
+
+def test_a_security_bug_keeps_only_its_security_runs():
+    runs = [
+        make_record(1, run_id="a"),
+        make_record(1, run_id="b", security_hold=True),
+        make_record(2, run_id="c"),
+    ]
+    assert [r["run_id"] for r in store.security_only(runs, {1})] == ["b", "c"]
+    assert store.security_only(runs, set()) == runs

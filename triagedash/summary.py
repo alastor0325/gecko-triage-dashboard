@@ -90,18 +90,28 @@ HELD = {
     "severity": None, "priority": None, "needinfo": [], "needinfo_cleared": 0,
     "keywords_add": [], "blocks_add": [], "regressed_by_add": [], "see_also_add": [],
     "move_to": None, "resolution": None,
-    "dupe_of": None, "other_bugs": [],
+    "dupe_of": None, "other_bugs": [], "title": None, "filed": None,
 }  # fmt: skip
 
 
-def adds_security_group(summary: dict) -> bool:
-    """Whether the run puts a bug in a security group. Such a bug is held for a person,
-    so the public page must not show what the run found."""
+def is_security_run(summary: dict) -> bool:
+    """Whether the run puts its bug in a security group: its findings name the group, or
+    one of its updates adds one."""
+    if (summary.get("findings") or {}).get("security_group"):
+        return True
     return any(
         (((a.get("params") or {}).get("changes") or {}).get("groups") or {}).get("add")
         for a in summary.get("actions") or []
         if a.get("type") == "bugzilla.update_bug"
     )
+
+
+def admitted_meta(summary: dict, meta: dict | None) -> dict | None:
+    """The bug data a run is ingested with, or None to skip it. A security run needs none,
+    so it is kept after its bug is hidden; any other run needs a public bug."""
+    if is_security_run(summary):
+        return {}
+    return meta if meta is not None and is_public(meta) else None
 
 
 def needinfo_flags(changes: dict) -> list[dict]:
@@ -238,8 +248,9 @@ def parse_summary(
         "dupe_of": own.get("dupe_of"),
         "other_bugs": other_bugs,
     }
-    if adds_security_group(summary):
-        # Held for a person: keep nothing the run found in the public data.
+    if is_security_run(summary):
+        # A security bug: the page lists its number, but keeps no title and nothing the
+        # run found.
         record.update(HELD, security_hold=True)
     return scrub(record)
 

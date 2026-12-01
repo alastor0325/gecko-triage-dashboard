@@ -242,3 +242,16 @@ def test_load_key_takes_the_env_first(monkeypatch, tmp_path):
     assert hackbot.load_key() is None
     monkeypatch.delenv("HACKBOT_API_KEY")
     assert hackbot.load_key() is None
+
+
+def test_a_security_run_from_hackbot_is_kept_with_no_title_when_the_bug_is_hidden():
+    findings = {"security_group": "core-security"}
+    secure = {**RUN, "summary": {**RUN["summary"], "findings": findings}}
+    docs = [{"run": secure, "actions": [APPLIED]}]
+    (r,) = hackbot.records(docs, {}, {}, {})
+    assert (r["bug_id"], r["security_hold"], r["title"], r["team"]) == (
+        2080668,
+        True,
+        None,
+        "media",
+    )

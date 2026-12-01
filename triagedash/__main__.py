@@ -11,7 +11,13 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from . import bmo, fixtags, hackbot, render, restricted, rotation, stats, store
-from .summary import is_public, orphan_bugs, parse_summary, requestees, summary_bug_id
+from .summary import (
+    admitted_meta,
+    orphan_bugs,
+    parse_summary,
+    requestees,
+    summary_bug_id,
+)
 from .teams import LOCAL_TEAM, TEAMS
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -94,8 +100,8 @@ def ingest(args) -> None:
     for round_, source, runs in rounds:
         count = 0
         for path, summary, bug_id in runs:
-            meta = metas.get(bug_id)
-            if meta is None or not is_public(meta):
+            meta = admitted_meta(summary, metas.get(bug_id))
+            if meta is None:
                 print(f"skip {path}: bug {bug_id} is not public")
                 continue
             run_id = path.parent.name
@@ -116,6 +122,8 @@ def ingest(args) -> None:
         new += remote_records
         print(f"hackbot: {len(remote_records)} runs")
     merged = store.shown(store.merge_records(store.load(RUNS, []), new))
+    held = {r["bug_id"] for r in merged if r["security_hold"]}
+    merged = store.security_only(merged, held)
     backfill = store.load_jsonl(Path(args.root) / "pilot" / "issue-types.jsonl")
     records = store.apply_issue_types(store.apply_log(merged, log), backfill)
     newest = fixtags.latest(Path(args.root) / "pilot")
@@ -123,9 +131,8 @@ def ingest(args) -> None:
     # A proposal holds only a bug and fixed tags, so only its bug needs the check.
     named = restricted.all_named(records) | {f["bug_id"] for f in fix}
     own = {r["bug_id"] for r in records}
-    hidden = restricted.hidden_bugs(named, bmo.fetch_visible(named), own)
+    hidden = restricted.hidden_bugs(named, bmo.fetch_visible(named), own, held)
     records = restricted.redact_all(records, hidden)
-    held = {r["bug_id"] for r in records if r["security_hold"]}
     fix = [f for f in fix if f["bug_id"] not in hidden | held]
     store.save(FIX_TAGS, fix)
     print(f"pilot log: {sum(r['posted'] for r in records)} posted runs")

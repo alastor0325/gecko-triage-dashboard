@@ -21,7 +21,7 @@ Development proceeds through six sequential steps: understand the task, extract 
 - Integration tests go in `tests/integration/` (only for changes touching real I/O or APIs).
 - Write the failing test first — confirm it fails before implementing.
 - Run `uv run ruff format` and `uv run ruff check` before committing.
-- The site is public. Fixtures and published data hold no real PII: no email addresses, no real names beyond what the page must show. Restricted (non-empty `groups`) bugs never enter the data.
+- The site is public. Fixtures and published data hold no real PII: no email addresses, no real names beyond what the page must show. Restricted (non-empty `groups`) bugs never enter the data, with one exception: a bug that a gecko-triage run put in a security group keeps its number and a security mark, but no title, comment, change or earlier run.
 - No emoji. No dash used as an aside in prose.
 
 ## Process Details

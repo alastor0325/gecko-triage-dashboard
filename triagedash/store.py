@@ -69,6 +69,12 @@ def hidden(record: dict) -> bool:
     return bool(record.get("review_only")) or not record.get("team_from_input", True)
 
 
+def security_only(records: list[dict], bugs: set[int]) -> list[dict]:
+    """The records with the runs of these security bugs dropped, except their security
+    runs: an earlier run could show the title or the analysis."""
+    return [r for r in records if r["bug_id"] not in bugs or r["security_hold"]]
+
+
 def local_team(teams: dict[str, str | None], run_id: str) -> str | None:
     """The team a local run was made for: its log line's, else LOCAL_TEAM. A run that waits
     for review may have no log line yet."""
