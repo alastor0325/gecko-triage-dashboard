@@ -15674,7 +15674,7 @@
   "decision": "analyzed",
   "dupe_of": null,
   "error": false,
-  "filed": "2026-11-27T10:45:06Z",
+  "filed": null,
   "fix_tags": null,
   "issue_type": null,
   "issue_type_note": null,
@@ -15698,7 +15698,7 @@
   "source": "daily",
   "started_at": "2026-11-27T16:00:35+00:00",
   "team": "media",
-  "title": "Vorbis AudioEncoder ignores its input and encodes to silence or garbage"
+  "title": null
  },
  {
   "agent_version": "deb4d5be",
@@ -16450,5 +16450,99 @@
   "started_at": "2026-12-01T01:06:15+00:00",
   "team": "media",
   "title": "MoofParser::RebuildFragmentedIndex uncapped sampleCount"
+ },
+ {
+  "agent_version": "71dc5466",
+  "asked": [
+   "crash report id",
+   "about:support",
+   "site name/URL"
+  ],
+  "blocks_add": [],
+  "bug_id": 2099857,
+  "comment": "Thanks for the report.\n\n**Next steps**\n\n@christianbauer.vie, could you please open `about:crashes` and paste the report ID of this crash here? It starts with `bp-`.\n\n@christianbauer.vie, could you please paste the full text of `about:support` here? Use the **Copy text to clipboard** button on that page.\n\n@christianbauer.vie, could you please give the name of the streaming service and the address of the page that crashes?",
+  "comment_count": 2,
+  "decision": "needs_info",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-12-01T13:04:54Z",
+  "fix_tags": [],
+  "issue_type": "drm",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": null,
+  "needinfo": [
+   {
+    "name": null,
+    "nick": "christianbauer.vie",
+    "role": "reporter"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-01T16:02:43Z",
+  "priority": "P3",
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261201-160040-6cfe23",
+  "security_hold": false,
+  "see_also_add": [],
+  "severity": "S3",
+  "source": "daily",
+  "started_at": "2026-12-01T16:00:40+00:00",
+  "team": "media",
+  "title": "WidevineCdm plugin crash"
+ },
+ {
+  "agent_version": "71dc5466",
+  "asked": [],
+  "blocks_add": [],
+  "bug_id": 2086659,
+  "comment": "This crash is not in the media code. The crash happens when Firefox draws a popup surface on Wayland with hardware WebRender and NVIDIA explicit sync. The add-on install popup and the microphone permission popup both show it. Each of the three workarounds in comment 0 changes the Wayland surface or the GPU path, not media. The Wayland popup code is in `widget/gtk`, so this bug moves to Core :: Widget: Gtk.\n\n**Analysis**\n\n- This is a regression. Comment 2 gives 157 as the last good version and 158 as the first bad version, with a fresh profile.\n- Bug 2070729 landed in the 158 branch and changed the Wayland commit path. After it, bug 2079668 found a UI freeze when a popup prompt opens on Wayland with hardware WebRender (AMD there). Its fix landed in Nightly on 2026-11-06 and was uplifted to Beta. Comment 2 tested 160.0b5 before that date.\n- Bug 2085330 is an open Widget: Gtk report on NVIDIA in Firefox 158. It has the same symptom: a freeze on the add-on install popup and on a Discord voice call.\n- This bug adds a `WAYLAND_DEBUG` trace that stops after a `wl_surface.commit()` of the popup buffer with `linux-drm-syncobj` points. The `__NV_DISABLE_EXPLICIT_SYNC=1` workaround also prevents the crash.\n\nThe probable cause is the same popup commit change as bug 2079668, with a different driver. This is not confirmed. A test with a Nightly build from after 2026-11-06 can confirm it.\n\nMartin, could you please look at this bug and decide if it is the same problem as bug 2079668 or bug 2085330?",
+  "comment_count": 3,
+  "decision": "wrong_component",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-10-28T16:22:39Z",
+  "fix_tags": [],
+  "issue_type": "other",
+  "issue_type_note": "Wayland popup rendering crash",
+  "keywords_add": [
+   "regression"
+  ],
+  "move_to": "Core :: Widget: Gtk",
+  "needinfo": [
+   {
+    "name": "Martin Str\u00e1nsk\u00fd",
+    "nick": "stransky",
+    "role": "other"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-01T16:02:53Z",
+  "priority": null,
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261201-160040-7a58ea",
+  "security_hold": false,
+  "see_also_add": [
+   2085330,
+   2079668,
+   2070729
+  ],
+  "severity": null,
+  "source": "daily",
+  "started_at": "2026-12-01T16:00:40+00:00",
+  "team": "media",
+  "title": "[Wayland][Sway][NVIDIA] Crash when opening add-on install or microphone/audio-source permission popups with explicit sync (linux-drm-syncobj-v1)"
  }
 ]
