@@ -936,7 +936,7 @@
   "severity": "S3"
  },
  "2085303": {
-  "assigned": false,
+  "assigned": true,
   "fix_tags": [],
   "open": true,
   "severity": "S3"
@@ -1867,7 +1867,7 @@
   "severity": "--"
  },
  "2102050": {
-  "assigned": false,
+  "assigned": true,
   "fix_tags": [],
   "open": true,
   "severity": "S3"
