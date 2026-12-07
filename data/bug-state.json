@@ -29,12 +29,6 @@
   "open": false,
   "severity": "S4"
  },
- "1729801": {
-  "assigned": false,
-  "fix_tags": [],
-  "open": true,
-  "severity": "S4"
- },
  "1731869": {
   "assigned": false,
   "fix_tags": [],
@@ -53,20 +47,8 @@
   "open": true,
   "severity": "S3"
  },
- "1762983": {
-  "assigned": false,
-  "fix_tags": [],
-  "open": true,
-  "severity": "S3"
- },
  "1763978": {
   "assigned": true,
-  "fix_tags": [],
-  "open": true,
-  "severity": "S4"
- },
- "1766183": {
-  "assigned": false,
   "fix_tags": [],
   "open": true,
   "severity": "S4"
@@ -101,12 +83,6 @@
   "open": false,
   "severity": "S4"
  },
- "1861949": {
-  "assigned": false,
-  "fix_tags": [],
-  "open": true,
-  "severity": "S3"
- },
  "1869825": {
   "assigned": false,
   "fix_tags": [],
@@ -132,12 +108,6 @@
   "severity": "S3"
  },
  "1885795": {
-  "assigned": false,
-  "fix_tags": [],
-  "open": true,
-  "severity": "S3"
- },
- "1900288": {
   "assigned": false,
   "fix_tags": [],
   "open": true,
@@ -369,12 +339,6 @@
  },
  "2064949": {
   "assigned": false,
-  "fix_tags": [],
-  "open": true,
-  "severity": "S3"
- },
- "2065570": {
-  "assigned": true,
   "fix_tags": [],
   "open": true,
   "severity": "S3"
@@ -921,12 +885,6 @@
   "open": false,
   "severity": "S4"
  },
- "2084846": {
-  "assigned": true,
-  "fix_tags": [],
-  "open": false,
-  "severity": "--"
- },
  "2084847": {
   "assigned": true,
   "fix_tags": [],
@@ -1228,12 +1186,6 @@
   "fix_tags": [],
   "open": false,
   "severity": "S3"
- },
- "2088304": {
-  "assigned": true,
-  "fix_tags": [],
-  "open": false,
-  "severity": "S2"
  },
  "2088735": {
   "assigned": false,
