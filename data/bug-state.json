@@ -1911,7 +1911,7 @@
  "2101882": {
   "assigned": false,
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "--"
  },
  "2102050": {
