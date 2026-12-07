@@ -246,7 +246,7 @@
   "severity": "S3"
  },
  "2002658": {
-  "assigned": false,
+  "assigned": true,
   "fix_tags": [],
   "open": true,
   "severity": "S4"
@@ -1468,7 +1468,7 @@
  "2092977": {
   "assigned": false,
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S4"
  },
  "2093002": {
@@ -1690,7 +1690,7 @@
   "severity": "S4"
  },
  "2097259": {
-  "assigned": false,
+  "assigned": true,
   "fix_tags": [],
   "open": true,
   "severity": "S4"
@@ -1909,6 +1909,12 @@
   "severity": "--"
  },
  "2101882": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "--"
+ },
+ "2102050": {
   "assigned": false,
   "fix_tags": [],
   "open": true,
