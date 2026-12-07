@@ -328,7 +328,7 @@
  "2055249": {
   "assigned": false,
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S3"
  },
  "2056945": {
@@ -1741,7 +1741,7 @@
  "2099037": {
   "assigned": true,
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S2"
  },
  "2099051": {
