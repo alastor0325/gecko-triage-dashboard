@@ -204,9 +204,9 @@
   "severity": "S3"
  },
  "1986118": {
-  "assigned": false,
+  "assigned": true,
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S4"
  },
  "1989173": {
@@ -318,7 +318,7 @@
   "severity": "S3"
  },
  "2055042": {
-  "assigned": false,
+  "assigned": true,
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
@@ -870,7 +870,7 @@
  "2084563": {
   "assigned": true,
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S3"
  },
  "2084681": {
@@ -1008,7 +1008,7 @@
  "2086026": {
   "assigned": false,
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S4"
  },
  "2086199": {
