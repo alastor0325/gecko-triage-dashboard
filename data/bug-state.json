@@ -352,7 +352,7 @@
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
-  "open": true,
+  "open": false,
   "severity": "S3"
  },
  "2055249": {
@@ -1939,7 +1939,7 @@
   "severity": "S3"
  },
  "2103258": {
-  "assigned": false,
+  "assigned": true,
   "fix_tags": [],
   "open": true,
   "severity": "S3"

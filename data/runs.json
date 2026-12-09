@@ -1,136 +1,5 @@
 [
  {
-  "agent_version": "0.1.0+unknown",
-  "asked": [
-   "media profile capture",
-   "about:support"
-  ],
-  "blocks_add": [
-   1951155
-  ],
-  "bug_id": 2054318,
-  "comment": "Thanks for the report.\n\n**Next steps**\n\n@wijaya.andrew, could you please capture a profile while the audio jitters on YouTube?\n\nPlease capture a profile:\n\n1. Open `about:logging`.\n2. Under **Log module selection**, choose **\"Media playback\"** in the **Logging preset:** drop-down.\n3. Under **Logging output**, select **\"Logging to the Firefox Profiler\"**.\n4. Click **Start Logging**.\n5. Reload the page. Then do the steps that show the problem.\n6. Click **Stop Logging**. The profile opens in the Firefox Profiler.\n7. Click **Upload Local Profile**. This is the share button.\n8. Copy the share URL. Add it to this bug.\n\nThe [instruction video](https://www.loom.com/share/24ea3a8e3a054c478de94643a0ea8620?sid=87b0ffaa-c4ea-43ce-8107-639f24b747a8) shows these steps.\n\nOn Android, `about:logging` offers to upload the profile itself and then shows a \"Share URL\". Add that URL to this bug.\n\n@wijaya.andrew, could you please also open `about:support`, copy its text and attach it to this bug?\n\nThe bug also waits for the open needinfo on Matthew Gregan, which Jim Mathies set on 2026-07-30. This bug is tracked in the audio crackling meta bug 1951155.",
-  "comment_count": 3,
-  "decision": "needs_info",
-  "dupe_of": null,
-  "error": false,
-  "filed": "2026-07-12T00:42:47Z",
-  "fix_tags": [],
-  "issue_type": "audio-output",
-  "issue_type_note": null,
-  "keywords_add": [],
-  "move_to": null,
-  "needinfo": [
-   {
-    "name": null,
-    "nick": "wijaya.andrew",
-    "role": "reporter"
-   }
-  ],
-  "needinfo_cleared": 0,
-  "other_bugs": [],
-  "outcome": "posted",
-  "pending_actions": null,
-  "posted": true,
-  "posted_at": "2026-12-09T15:45:00Z",
-  "priority": null,
-  "regressed_by_add": [],
-  "rejected": false,
-  "resolution": null,
-  "run_id": "local-20261209-153000-hbfbb3",
-  "security_hold": false,
-  "see_also_add": [],
-  "severity": null,
-  "source": "daily",
-  "started_at": null,
-  "team": "media",
-  "title": "firefox youtube audio jitter"
- },
- {
-  "agent_version": "0.1.0+unknown",
-  "asked": [],
-  "blocks_add": [
-   1766429
-  ],
-  "bug_id": 2103203,
-  "comment": "Martin Str\u00e1nsk\u00fd leads the analysis (comment 5, comment 7). This bug also waits for the `WidgetCompositor:5,Dmabuf:5` logs that comment 7 asks for. This is a regression from bug 2084901, which the reporter found with mozregression. The facts below are from the code and from attachment 9701649.\n\n**Confirmed facts**\n\n- Bug 2084901 changes one default: `gfx.color_management.hdr` is now true on Wayland Nightly builds ([StaticPrefList.yaml](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/modules/libpref/init/StaticPrefList.yaml#7872)).\n- The about:support shows software decoding only. `HARDWARE_VIDEO_DECODING` is blocklisted with `FEATURE_FAILURE_VIDEO_DECODING_TEST_FAILED`, and Codec Support lists no hardware decoder. Compositing is \"WebRender Layer Compositor\", `VIDEO_HDR` is available, and Firefox uses no GPU process. The GPU is an AMD Radeon R5 with Mesa 26.2.8.\n- No code in dom/media reads `gfx.color_management.hdr`, so the decoder output does not change with the pref.\n- With HDR off and no GPU process, `gfxPlatformGtk::InitHDRConfig` turns off `WEBRENDER_COMPOSITOR` ([gfxPlatformGtk.cpp](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/gfx/thebes/gfxPlatformGtk.cpp#258-266)). The HDR check looks at the color protocol of the Wayland compositor, not at the screen.\n- Software YUV frames go to the Wayland external texture path only when that compositor is on ([TextureHost.cpp](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/gfx/layers/composite/TextureHost.cpp#497)). There, Firefox copies the I420 frame into an NV12 dmabuf, and the Wayland compositor does the YUV to RGB conversion. This agrees with the reporter's result: with the HDR pref off, the video looks correct.\n- The two setups of comment 7 differ in one point. In the HDR setup, `NativeLayerWayland::SetColorProperties` sends the color coefficients and the color description for the video surface. In the GPU process setup, the parent shows the video through a `NativeLayerWaylandPresentation`. That class does not override `GetSurface()`, which returns `nullptr` ([NativeLayerWayland.h](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/gfx/layers/NativeLayerWayland.h#293)). Thus `SetColorProperties` returns early and sends no color data ([NativeLayerWayland.cpp](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/gfx/layers/NativeLayerWayland.cpp#1106-1112)).\n- Images are not affected (comment 0). RGBA surfaces get `IDENTITY` coefficients, so this agrees with the code.\n\n**Open points**\n\n- The color coefficients and the color description go to the `WidgetWayland` log module, not to the two modules of comment 7.\n- The tint shows on KDE Plasma with EDR on, but not on GNOME 51.1 with the same build. It is not known if EDR in Plasma changes the result.\n- No fact in the color path explains the jitter on GNOME. It is not known if `VIDEO_HDR` and the layer compositor are active in the GNOME session.\n\nThe meta bug is bug 1766429 (Linux playback).",
-  "comment_count": 8,
-  "decision": "analyzed",
-  "dupe_of": null,
-  "error": false,
-  "filed": "2026-12-09T07:25:00Z",
-  "fix_tags": [],
-  "issue_type": "video-rendering",
-  "issue_type_note": null,
-  "keywords_add": [],
-  "move_to": null,
-  "needinfo": [],
-  "needinfo_cleared": 0,
-  "other_bugs": [],
-  "outcome": "posted",
-  "pending_actions": null,
-  "posted": true,
-  "posted_at": "2026-12-09T15:45:23Z",
-  "priority": "P2",
-  "regressed_by_add": [],
-  "rejected": false,
-  "resolution": null,
-  "run_id": "local-20261209-153002-hb24a8",
-  "security_hold": false,
-  "see_also_add": [],
-  "severity": "S3",
-  "source": "daily",
-  "started_at": null,
-  "team": "media",
-  "title": "[SW video decode] Videos appeared reddish or were jittering"
- },
- {
-  "agent_version": "0.1.0+unknown",
-  "asked": [],
-  "blocks_add": [
-   1980764
-  ],
-  "bug_id": 2103258,
-  "comment": "Thanks, Nicola. The code in the current tree confirms the analysis in comment 0.\n\n**Analysis**\n\nFor H.264 and HEVC, the ffvpx MediaCodec encoder sends `FFALIGN(width, 16)` x `FFALIGN(height, 16)` to MediaCodec when the input is not `AV_PIX_FMT_MEDIACODEC` ([mediacodecenc.c](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/media/ffvpx/libavcodec/mediacodecenc.c#451-458)). Gecko always gives NV12 or YUV420P frames ([FFmpegVideoEncoder.cpp](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/dom/media/platforms/ffmpeg/FFmpegVideoEncoder.cpp#484)), so this padding always occurs. VP8, VP9 and AV1 keep the real size, so they do not have this problem.\n\nWhen there is padding, `mediacodec_init_bsf` asks for the `h264_metadata` or `hevc_metadata` bitstream filter to crop the stream back ([mediacodecenc.c](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/media/ffvpx/libavcodec/mediacodecenc.c#170-209)). ffvpx does not build these filters or the `cbs_h264`/`cbs_h265` code that they need. [bsf_list.c](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/media/ffvpx/libavcodec/bsf_list.c) lists only `vp9_superframe_split`, `av1_frame_split`, `aac_adtstoasc` and `null`. So `avcodec_open2` returns `AVERROR_BSF_NOT_FOUND`, and [FFmpegVideoEncoder.cpp](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/dom/media/platforms/ffmpeg/FFmpegVideoEncoder.cpp#703-709) logs the error in comment 0. This explains the table: 360 and 1080 are not multiples of 16, and 480, 720 and 1088 are. The output format has no effect.\n\nOne small correction: the missing `extract_extradata` filter does not cause a failure. `extract_extradata_support` only logs a warning, and Gecko never sets `AV_CODEC_FLAG_GLOBAL_HEADER`.\n\n`isConfigSupported()` returns true because [FFmpegEncoderModule.cpp](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/dom/media/platforms/ffmpeg/FFmpegEncoderModule.cpp#113) uses `CanLikelyEncode` in [PlatformEncoderModule.cpp](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/dom/media/platforms/PlatformEncoderModule.cpp#109). It checks only that the H.264 size is even and inside the limits, and it does not check HEVC size. WebRTC on Android does not see the problem, because it asks libwebrtc for a resolution alignment of 16 ([WebrtcMediaDataEncoderCodec.cpp](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/dom/media/webrtc/libwebrtcglue/WebrtcMediaDataEncoderCodec.cpp#358)).\n\nThis is not a regression. The problem exists since bug 1934009 enabled the MediaCodec encoder in ffvpx without these filters. It blocks bug 1934008 and is part of meta bug 1980764.\n\n**Fix direction**\n\nThere are three possible directions:\n1. Crop without the cbs code. For example, give the real size to MediaCodec for H.264 and HEVC, as for VP8/VP9/AV1, and pad only when the device refuses it. Another option is a rewrite of the SPS crop fields in Gecko.\n2. Vendor `h264_metadata`/`hevc_metadata` with the cbs H.264/H.265 code. This conflicts with `mediacodec_h264.patch` in README_MOZILLA, which keeps H.264 parsing code out of the Android build.\n3. As a minimum, make `FFmpegEncoderModule::Supports` reject H.264/HEVC sizes that are not multiples of 16 on Android, so that `isConfigSupported()` and `configure()` agree.\n\nA WebCodecs WPT or a `TestMediaDataEncoder` gtest at 1920x1080 can show the fix on Android. The current gtest uses only 640x480. An open point for option 1: it is not known if each device's MediaCodec encoder accepts an unaligned size directly. Nicola offered to test patches on a Galaxy S23+.\n\nAndrew, could you please look at this bug and choose the fix direction? The patches by Andrew in bug 1934009 enabled this encoder.",
-  "comment_count": 1,
-  "decision": "analyzed",
-  "dupe_of": null,
-  "error": false,
-  "filed": "2026-12-09T10:30:36Z",
-  "fix_tags": [],
-  "issue_type": "codec-support",
-  "issue_type_note": null,
-  "keywords_add": [],
-  "move_to": null,
-  "needinfo": [
-   {
-    "name": "Andrew Osmond",
-    "nick": "aosmond",
-    "role": "other"
-   }
-  ],
-  "needinfo_cleared": 0,
-  "other_bugs": [],
-  "outcome": "posted",
-  "pending_actions": null,
-  "posted": true,
-  "posted_at": "2026-12-09T15:45:44Z",
-  "priority": "P2",
-  "regressed_by_add": [],
-  "rejected": false,
-  "resolution": null,
-  "run_id": "local-20261209-153002-hb5683",
-  "security_hold": false,
-  "see_also_add": [
-   1934009
-  ],
-  "severity": "S3",
-  "source": "daily",
-  "started_at": null,
-  "team": "media",
-  "title": "WebCodecs H.264/HEVC VideoEncoder fails on Android when width or height is not a multiple of 16 (e.g. 1920x1080): ffvpx lacks the h264_metadata/hevc_metadata bitstream filters"
- },
- {
   "agent_version": "97f4aefa",
   "asked": [],
   "blocks_add": [],
@@ -18406,5 +18275,136 @@
   "started_at": "2026-12-09T15:20:33+00:00",
   "team": "media",
   "title": "Crash in [@ mozilla::dom::HTMLMediaElement::AssertReadyStateIsNothing]"
+ },
+ {
+  "agent_version": "0.1.0+unknown",
+  "asked": [
+   "media profile capture",
+   "about:support"
+  ],
+  "blocks_add": [
+   1951155
+  ],
+  "bug_id": 2054318,
+  "comment": "Thanks for the report.\n\n**Next steps**\n\n@wijaya.andrew, could you please capture a profile while the audio jitters on YouTube?\n\nPlease capture a profile:\n\n1. Open `about:logging`.\n2. Under **Log module selection**, choose **\"Media playback\"** in the **Logging preset:** drop-down.\n3. Under **Logging output**, select **\"Logging to the Firefox Profiler\"**.\n4. Click **Start Logging**.\n5. Reload the page. Then do the steps that show the problem.\n6. Click **Stop Logging**. The profile opens in the Firefox Profiler.\n7. Click **Upload Local Profile**. This is the share button.\n8. Copy the share URL. Add it to this bug.\n\nThe [instruction video](https://www.loom.com/share/24ea3a8e3a054c478de94643a0ea8620?sid=87b0ffaa-c4ea-43ce-8107-639f24b747a8) shows these steps.\n\nOn Android, `about:logging` offers to upload the profile itself and then shows a \"Share URL\". Add that URL to this bug.\n\n@wijaya.andrew, could you please also open `about:support`, copy its text and attach it to this bug?\n\nThe bug also waits for the open needinfo on Matthew Gregan, which Jim Mathies set on 2026-07-30. This bug is tracked in the audio crackling meta bug 1951155.",
+  "comment_count": 3,
+  "decision": "needs_info",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-07-12T00:42:47Z",
+  "fix_tags": [],
+  "issue_type": "audio-output",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": null,
+  "needinfo": [
+   {
+    "name": null,
+    "nick": "wijaya.andrew",
+    "role": "reporter"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-09T15:45:00Z",
+  "priority": null,
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261209-153000-07fbb3",
+  "security_hold": false,
+  "see_also_add": [],
+  "severity": null,
+  "source": "daily",
+  "started_at": "2026-12-09T15:30:00+00:00",
+  "team": "media",
+  "title": "firefox youtube audio jitter"
+ },
+ {
+  "agent_version": "0.1.0+unknown",
+  "asked": [],
+  "blocks_add": [
+   1980764
+  ],
+  "bug_id": 2103258,
+  "comment": "Thanks, Nicola. The code in the current tree confirms the analysis in comment 0.\n\n**Analysis**\n\nFor H.264 and HEVC, the ffvpx MediaCodec encoder sends `FFALIGN(width, 16)` x `FFALIGN(height, 16)` to MediaCodec when the input is not `AV_PIX_FMT_MEDIACODEC` ([mediacodecenc.c](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/media/ffvpx/libavcodec/mediacodecenc.c#451-458)). Gecko always gives NV12 or YUV420P frames ([FFmpegVideoEncoder.cpp](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/dom/media/platforms/ffmpeg/FFmpegVideoEncoder.cpp#484)), so this padding always occurs. VP8, VP9 and AV1 keep the real size, so they do not have this problem.\n\nWhen there is padding, `mediacodec_init_bsf` asks for the `h264_metadata` or `hevc_metadata` bitstream filter to crop the stream back ([mediacodecenc.c](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/media/ffvpx/libavcodec/mediacodecenc.c#170-209)). ffvpx does not build these filters or the `cbs_h264`/`cbs_h265` code that they need. [bsf_list.c](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/media/ffvpx/libavcodec/bsf_list.c) lists only `vp9_superframe_split`, `av1_frame_split`, `aac_adtstoasc` and `null`. So `avcodec_open2` returns `AVERROR_BSF_NOT_FOUND`, and [FFmpegVideoEncoder.cpp](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/dom/media/platforms/ffmpeg/FFmpegVideoEncoder.cpp#703-709) logs the error in comment 0. This explains the table: 360 and 1080 are not multiples of 16, and 480, 720 and 1088 are. The output format has no effect.\n\nOne small correction: the missing `extract_extradata` filter does not cause a failure. `extract_extradata_support` only logs a warning, and Gecko never sets `AV_CODEC_FLAG_GLOBAL_HEADER`.\n\n`isConfigSupported()` returns true because [FFmpegEncoderModule.cpp](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/dom/media/platforms/ffmpeg/FFmpegEncoderModule.cpp#113) uses `CanLikelyEncode` in [PlatformEncoderModule.cpp](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/dom/media/platforms/PlatformEncoderModule.cpp#109). It checks only that the H.264 size is even and inside the limits, and it does not check HEVC size. WebRTC on Android does not see the problem, because it asks libwebrtc for a resolution alignment of 16 ([WebrtcMediaDataEncoderCodec.cpp](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/dom/media/webrtc/libwebrtcglue/WebrtcMediaDataEncoderCodec.cpp#358)).\n\nThis is not a regression. The problem exists since bug 1934009 enabled the MediaCodec encoder in ffvpx without these filters. It blocks bug 1934008 and is part of meta bug 1980764.\n\n**Fix direction**\n\nThere are three possible directions:\n1. Crop without the cbs code. For example, give the real size to MediaCodec for H.264 and HEVC, as for VP8/VP9/AV1, and pad only when the device refuses it. Another option is a rewrite of the SPS crop fields in Gecko.\n2. Vendor `h264_metadata`/`hevc_metadata` with the cbs H.264/H.265 code. This conflicts with `mediacodec_h264.patch` in README_MOZILLA, which keeps H.264 parsing code out of the Android build.\n3. As a minimum, make `FFmpegEncoderModule::Supports` reject H.264/HEVC sizes that are not multiples of 16 on Android, so that `isConfigSupported()` and `configure()` agree.\n\nA WebCodecs WPT or a `TestMediaDataEncoder` gtest at 1920x1080 can show the fix on Android. The current gtest uses only 640x480. An open point for option 1: it is not known if each device's MediaCodec encoder accepts an unaligned size directly. Nicola offered to test patches on a Galaxy S23+.\n\nAndrew, could you please look at this bug and choose the fix direction? The patches by Andrew in bug 1934009 enabled this encoder.",
+  "comment_count": 1,
+  "decision": "analyzed",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-12-09T10:30:36Z",
+  "fix_tags": [],
+  "issue_type": "codec-support",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": null,
+  "needinfo": [
+   {
+    "name": "Andrew Osmond",
+    "nick": "aosmond",
+    "role": "other"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-09T15:45:44Z",
+  "priority": "P2",
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261209-153002-8d5683",
+  "security_hold": false,
+  "see_also_add": [
+   1934009
+  ],
+  "severity": "S3",
+  "source": "daily",
+  "started_at": "2026-12-09T15:30:02+00:00",
+  "team": "media",
+  "title": "WebCodecs H.264/HEVC VideoEncoder fails on Android when width or height is not a multiple of 16 (e.g. 1920x1080): ffvpx lacks the h264_metadata/hevc_metadata bitstream filters"
+ },
+ {
+  "agent_version": "0.1.0+unknown",
+  "asked": [],
+  "blocks_add": [
+   1766429
+  ],
+  "bug_id": 2103203,
+  "comment": "Martin Str\u00e1nsk\u00fd leads the analysis (comment 5, comment 7). This bug also waits for the `WidgetCompositor:5,Dmabuf:5` logs that comment 7 asks for. This is a regression from bug 2084901, which the reporter found with mozregression. The facts below are from the code and from attachment 9701649.\n\n**Confirmed facts**\n\n- Bug 2084901 changes one default: `gfx.color_management.hdr` is now true on Wayland Nightly builds ([StaticPrefList.yaml](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/modules/libpref/init/StaticPrefList.yaml#7872)).\n- The about:support shows software decoding only. `HARDWARE_VIDEO_DECODING` is blocklisted with `FEATURE_FAILURE_VIDEO_DECODING_TEST_FAILED`, and Codec Support lists no hardware decoder. Compositing is \"WebRender Layer Compositor\", `VIDEO_HDR` is available, and Firefox uses no GPU process. The GPU is an AMD Radeon R5 with Mesa 26.2.8.\n- No code in dom/media reads `gfx.color_management.hdr`, so the decoder output does not change with the pref.\n- With HDR off and no GPU process, `gfxPlatformGtk::InitHDRConfig` turns off `WEBRENDER_COMPOSITOR` ([gfxPlatformGtk.cpp](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/gfx/thebes/gfxPlatformGtk.cpp#258-266)). The HDR check looks at the color protocol of the Wayland compositor, not at the screen.\n- Software YUV frames go to the Wayland external texture path only when that compositor is on ([TextureHost.cpp](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/gfx/layers/composite/TextureHost.cpp#497)). There, Firefox copies the I420 frame into an NV12 dmabuf, and the Wayland compositor does the YUV to RGB conversion. This agrees with the reporter's result: with the HDR pref off, the video looks correct.\n- The two setups of comment 7 differ in one point. In the HDR setup, `NativeLayerWayland::SetColorProperties` sends the color coefficients and the color description for the video surface. In the GPU process setup, the parent shows the video through a `NativeLayerWaylandPresentation`. That class does not override `GetSurface()`, which returns `nullptr` ([NativeLayerWayland.h](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/gfx/layers/NativeLayerWayland.h#293)). Thus `SetColorProperties` returns early and sends no color data ([NativeLayerWayland.cpp](https://searchfox.org/firefox-main/rev/66c6560cd15b9503ac47ae62229c50b3bfce7ee5/gfx/layers/NativeLayerWayland.cpp#1106-1112)).\n- Images are not affected (comment 0). RGBA surfaces get `IDENTITY` coefficients, so this agrees with the code.\n\n**Open points**\n\n- The color coefficients and the color description go to the `WidgetWayland` log module, not to the two modules of comment 7.\n- The tint shows on KDE Plasma with EDR on, but not on GNOME 51.1 with the same build. It is not known if EDR in Plasma changes the result.\n- No fact in the color path explains the jitter on GNOME. It is not known if `VIDEO_HDR` and the layer compositor are active in the GNOME session.\n\nThe meta bug is bug 1766429 (Linux playback).",
+  "comment_count": 8,
+  "decision": "analyzed",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-12-09T07:25:00Z",
+  "fix_tags": [],
+  "issue_type": "video-rendering",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": null,
+  "needinfo": [],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-09T15:45:23Z",
+  "priority": "P2",
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261209-153002-dc24a8",
+  "security_hold": false,
+  "see_also_add": [],
+  "severity": "S3",
+  "source": "daily",
+  "started_at": "2026-12-09T15:30:02+00:00",
+  "team": "media",
+  "title": "[SW video decode] Videos appeared reddish or were jittering"
  }
 ]
