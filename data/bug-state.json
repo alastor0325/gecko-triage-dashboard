@@ -335,6 +335,18 @@
   "open": true,
   "severity": "S3"
  },
+ "2052863": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
+ "2054318": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
  "2055042": {
   "assigned": true,
   "fix_tags": [
@@ -1919,5 +1931,17 @@
   "fix_tags": [],
   "open": false,
   "severity": "--"
+ },
+ "2103203": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
+ "2103258": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
  }
 }
