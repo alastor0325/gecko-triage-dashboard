@@ -59,6 +59,12 @@
   "open": true,
   "severity": "S4"
  },
+ "1785978": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S4"
+ },
  "1808039": {
   "assigned": false,
   "fix_tags": [],
@@ -66,6 +72,12 @@
   "severity": "S3"
  },
  "1821102": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
+ "1856601": {
   "assigned": false,
   "fix_tags": [],
   "open": true,
@@ -186,6 +198,12 @@
   "severity": "S3"
  },
  "1963910": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
+ "1982387": {
   "assigned": false,
   "fix_tags": [],
   "open": true,
@@ -1006,7 +1024,7 @@
   "severity": "S3"
  },
  "2086026": {
-  "assigned": false,
+  "assigned": true,
   "fix_tags": [],
   "open": false,
   "severity": "S4"
@@ -1052,7 +1070,7 @@
  "2086659": {
   "assigned": false,
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S2"
  },
  "2086778": {
@@ -1094,7 +1112,7 @@
  "2087196": {
   "assigned": true,
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S3"
  },
  "2087246": {
@@ -1160,7 +1178,7 @@
  "2087988": {
   "assigned": true,
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S4"
  },
  "2088006": {
@@ -1352,7 +1370,7 @@
  "2091493": {
   "assigned": true,
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S4"
  },
  "2091783": {
@@ -1444,7 +1462,7 @@
  "2093728": {
   "assigned": true,
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S4"
  },
  "2093825": {
@@ -1644,7 +1662,7 @@
  "2097259": {
   "assigned": true,
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S4"
  },
  "2097321": {
@@ -1747,13 +1765,19 @@
  "2099051": {
   "assigned": false,
   "fix_tags": [],
-  "open": false,
+  "open": true,
   "severity": "--"
  },
  "2099154": {
   "assigned": true,
   "fix_tags": [],
   "open": false,
+  "severity": "S3"
+ },
+ "2099271": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
   "severity": "S3"
  },
  "2099857": {
@@ -1871,5 +1895,29 @@
   "fix_tags": [],
   "open": true,
   "severity": "S3"
+ },
+ "2102407": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
+ "2102619": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
+ "2102772": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
+ "2102790": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": false,
+  "severity": "--"
  }
 }
