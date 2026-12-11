@@ -266,6 +266,18 @@
   "open": false,
   "severity": "S4"
  },
+ "2017567": {
+  "assigned": true,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
+ "2026070": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
  "2026835": {
   "assigned": true,
   "fix_tags": [],
@@ -344,6 +356,12 @@
   "open": true,
   "severity": "S4"
  },
+ "2049680": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
  "2051150": {
   "assigned": false,
   "fix_tags": [],
@@ -394,6 +412,12 @@
   "open": false,
   "severity": "--"
  },
+ "2057748": {
+  "assigned": true,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
  "2064949": {
   "assigned": false,
   "fix_tags": [],
@@ -442,6 +466,18 @@
   "open": false,
   "severity": "S3"
  },
+ "2071607": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "--"
+ },
+ "2072639": {
+  "assigned": true,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S4"
+ },
  "2073365": {
   "assigned": false,
   "fix_tags": [],
@@ -478,6 +514,12 @@
   "open": false,
   "severity": "--"
  },
+ "2075754": {
+  "assigned": true,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
  "2075849": {
   "assigned": false,
   "fix_tags": [],
@@ -491,6 +533,12 @@
   "severity": "S3"
  },
  "2076218": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
+ "2076248": {
   "assigned": false,
   "fix_tags": [],
   "open": true,
@@ -564,6 +612,12 @@
   "open": false,
   "severity": "S3"
  },
+ "2079836": {
+  "assigned": true,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
  "2079913": {
   "assigned": false,
   "fix_tags": [],
@@ -583,7 +637,7 @@
   "severity": "S4"
  },
  "2080218": {
-  "assigned": false,
+  "assigned": true,
   "fix_tags": [],
   "open": true,
   "severity": "S3"
@@ -913,6 +967,12 @@
   "severity": "S3"
  },
  "2084268": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
+ "2084271": {
   "assigned": false,
   "fix_tags": [],
   "open": true,
@@ -1516,6 +1576,12 @@
   "open": true,
   "severity": "S4"
  },
+ "2094157": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
  "2094494": {
   "assigned": false,
   "fix_tags": [],
@@ -1709,6 +1775,12 @@
   "fix_tags": [],
   "open": false,
   "severity": "S3"
+ },
+ "2097451": {
+  "assigned": true,
+  "fix_tags": [],
+  "open": true,
+  "severity": "--"
  },
  "2097784": {
   "assigned": true,
@@ -1917,6 +1989,12 @@
   "open": true,
   "severity": "S3"
  },
+ "2101770": {
+  "assigned": true,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
  "2101868": {
   "assigned": false,
   "fix_tags": [],
@@ -2015,5 +2093,23 @@
   "fix_tags": [],
   "open": true,
   "severity": "S3"
+ },
+ "2104037": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
+ "2104127": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
+ "2104350": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "--"
  }
 }
