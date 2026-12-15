@@ -159,7 +159,7 @@ def test_to_record_failed_run_is_an_error():
 def test_records_keep_public_runs_and_their_team():
     def doc(run_id, bug_id, team):
         run = {**hackbot.slim(RUN), "run_id": run_id, "inputs": {"bug_id": bug_id, "team": team}}
-        return {"run": run, "actions": [PENDING]}
+        return {"run": run, "actions": [APPLIED]}
 
     docs = [doc("a", 1, "media"), doc("b", 1, None), doc("c", 1, "graphics"), doc("d", 2, "media")]
     metas = {1: META, 2: {**META, "groups": ["core-security"]}}
@@ -180,19 +180,19 @@ def ui_doc(run_id, team, actions, require_review=False):
     return {"run": {**hackbot.slim(RUN), "run_id": run_id, "inputs": inputs}, "actions": actions}
 
 
-def test_a_run_with_no_team_takes_the_team_of_its_component_and_shows_once_it_posted():
+def test_a_run_with_no_team_takes_the_team_of_its_component():
     docs = [
         ui_doc("posted", None, [APPLIED]),
         ui_doc("pending", None, [PENDING]),
         ui_doc("named", "media", [PENDING]),
     ]
     out = hackbot.records(docs, {1: MEDIA}, {}, {})
-    assert [(r["run_id"], r["team"], r["team_from_input"]) for r in out] == [
-        ("posted", "media", False),
-        ("pending", "media", False),
-        ("named", "media", True),
+    assert [(r["run_id"], r["team"]) for r in out] == [
+        ("posted", "media"),
+        ("pending", "media"),
+        ("named", "media"),
     ]
-    assert [r["run_id"] for r in store.shown(out)] == ["posted", "named"]
+    assert [r["run_id"] for r in store.shown(out)] == ["posted"]
 
 
 def test_a_posted_run_with_no_team_outside_every_team_is_not_shown():
@@ -201,36 +201,21 @@ def test_a_posted_run_with_no_team_outside_every_team_is_not_shown():
     assert store.shown(out) == []
 
 
-def test_a_review_only_run_that_never_posted_is_not_shown():
-    docs = [
-        ui_doc("shadow", "media", [PENDING], require_review=True),
-        ui_doc("shadow-empty", "media", [], require_review=True),
-        ui_doc("applied", "media", [APPLIED], require_review=True),
-        ui_doc("open", "media", [PENDING]),
-    ]
-    out = hackbot.records(docs, {1: MEDIA}, {}, {})
-    assert [r["review_only"] for r in out] == [True, True, True, False]
-    assert [r["run_id"] for r in store.shown(out)] == ["applied", "open"]
-
-
 def test_a_stored_shadow_run_is_dropped_from_the_archive_too():
     old = hackbot.records([ui_doc("shadow", "media", [PENDING], True)], {1: MEDIA}, {}, {})
     merged = store.merge_records(old, [])
     assert store.shown(merged) == []
 
 
-def test_a_review_only_run_stops_being_fetched_a_week_after_it_ran():
+def test_a_run_that_nothing_was_applied_from_stops_being_fetched_a_week_after_it_ran():
     run = {**hackbot.slim(RUN), "inputs": {"bug_id": 1, "require_review": True}}
     young = {"run": run, "actions": [PENDING], "fetched_at": "2026-10-26T00:00:00+00:00"}
     old = {**young, "fetched_at": "2026-10-28T00:00:00+00:00"}
-    applied_later = {
-        **young,
-        "run": {**run, "inputs": {"bug_id": 1}},
-        "fetched_at": old["fetched_at"],
-    }
+    # A BugBot run asks for no review, and the pilot posts it with its own bot.
+    old_bugbot = {**old, "run": {**run, "inputs": {"bug_id": 1}}}
     assert not hackbot.is_settled(young)
     assert hackbot.is_settled(old)
-    assert not hackbot.is_settled(applied_later)
+    assert hackbot.is_settled(old_bugbot)
 
 
 def test_load_key_takes_the_env_first(monkeypatch, tmp_path):
@@ -255,3 +240,14 @@ def test_a_security_run_from_hackbot_is_kept_with_no_title_when_the_bug_is_hidde
         None,
         "media",
     )
+
+
+def test_a_hackbot_run_that_never_posted_is_not_shown():
+    # BugBot starts runs with a team and no review; the pilot posts the ones it uses.
+    docs = [
+        ui_doc("bugbot", "media", [PENDING]),
+        ui_doc("shadow-empty", "media", [], require_review=True),
+        ui_doc("applied", "media", [APPLIED], require_review=True),
+    ]
+    out = hackbot.records(docs, {1: MEDIA}, {}, {})
+    assert [r["run_id"] for r in store.shown(out)] == ["applied"]

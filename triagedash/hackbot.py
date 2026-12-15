@@ -100,10 +100,10 @@ def is_settled(doc: dict) -> bool:
 
 
 def abandoned_review(doc: dict) -> bool:
-    """A finished review-only run that nothing was applied from a week after it ran, such
-    as a shadow run made to compare with a local run."""
+    """A finished run that nothing was applied from a week after it ran, such as a shadow
+    run made to compare with a local run, or a BugBot run that the pilot posted."""
     run = doc["run"]
-    if not run["inputs"].get("require_review") or run.get("status") not in FINISHED:
+    if run.get("status") not in FINISHED:
         return False
     if any(a.get("status") == "applied" for a in doc["actions"]) or not doc.get("fetched_at"):
         return False
@@ -224,14 +224,9 @@ def to_record(doc: dict, meta: dict, users: dict[str, dict], review: dict | None
         team=team_of(doc) or team_for_component(meta.get("product"), meta.get("component")),
         started_at=run["created_at"],
     )
-    flags = {
-        "team_from_input": team_of(doc) is not None,
-        "review_only": bool(run["inputs"].get("require_review")),
-    }
     return {
         **record,
         **result,
-        **flags,
         "error": record["error"] or result["outcome"] == "failed",
     }
 

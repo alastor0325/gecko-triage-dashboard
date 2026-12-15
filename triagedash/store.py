@@ -61,12 +61,9 @@ def shown(records: list[dict]) -> list[dict]:
 
 
 def hidden(record: dict) -> bool:
-    """A Hackbot run that never posted, when it was review-only (a shadow run) or when its
-    team comes only from the bug's component (a run started with no team, as from the
-    Hackbot UI): it never reached Bugzilla, so it stays off the dashboard."""
-    if record.get("source") != "hackbot" or record.get("posted"):
-        return False
-    return bool(record.get("review_only")) or not record.get("team_from_input", True)
+    """A Hackbot run that never posted: it never reached Bugzilla, so it stays off the
+    dashboard. A run that the pilot posted shows as the pilot's run."""
+    return record.get("source") == "hackbot" and not record.get("posted")
 
 
 def security_only(records: list[dict], bugs: set[int]) -> list[dict]:

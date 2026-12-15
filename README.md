@@ -145,12 +145,12 @@ uv run python -m triagedash review <run_id> --reject "reason"
   It never fetches `/artifacts`, so logs with full bug text never reach the dashboard.
   When the download fails, `ingest-local.sh` goes on with the runs already stored.
 - A run goes to the team that its input names. A run with no team, such as one started
-  from the Hackbot UI, goes to the team that owns the bug's component, but only once it
-  posted (its comment with the `gecko-triage` tag is on the bug). Until then, and when no
-  team owns the component, it is not shown.
-- A run started with `require_review: true` that nothing was applied from (for example a
-  shadow run made to compare with a local run) is not shown. A week after it ran, it is
-  no longer downloaded again.
+  from the Hackbot UI, goes to the team that owns the bug's component. When no team owns
+  the component, it is not shown.
+- A Hackbot run is shown only once it posted (its comment with the `gecko-triage` tag is
+  on the bug). A run that BugBot starts and the pilot posts with its bot shows as the
+  pilot's local run. A run that nothing was applied from is no longer downloaded again a
+  week after it ran.
 - hackbot-api has no reject state, so `review --reject` writes the rejection to
   `~/hackbot/hackbot-runs/reviews.jsonl`.
 - A Hackbot run's outcome is `failed`, `rejected`, `posted`, `partly posted`,
