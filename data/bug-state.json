@@ -68,7 +68,7 @@
  "1505305": {
   "assigned": false,
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S3"
  },
  "1506496": {
@@ -104,7 +104,7 @@
  "1540519": {
   "assigned": false,
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S3"
  },
  "1614000": {
