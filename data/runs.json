@@ -21169,6 +21169,54 @@
  {
   "agent_version": "0.1.0+unknown",
   "asked": [
+   "media profile",
+   "about:support",
+   "current version retest"
+  ],
+  "blocks_add": [
+   1951155
+  ],
+  "bug_id": 1525000,
+  "comment": "Thanks for the update in comment 15.\n\n**Analysis**\n\nIn 2019, mozregression showed that the stutter started with the process priority change of bug 1476981, as comment 1 of this bug says. After a later change kept audio tabs at normal priority, the stutter stopped (comment 6). The current code still does this: [ComputePriority](https://searchfox.org/firefox-main/rev/d5a9ac171453565d163a22c112adadaaf794d8ec/dom/ipc/ProcessPriorityManager.cpp#745) gives a process with an \"audio-playing\" wake lock the normal priority. The code does not explain the reports in comment 10 and comment 15, and these have no profile or log. A profile can show if the stutter is an audio underrun, and if the loading tab takes the CPU from the audio tab. This bug now also blocks bug 1951155, the meta bug for audio crackling and chipping.\n\n**Next steps**\n\nCurrent Firefox versions need Windows 10 or later. @alexf_ba124, could you please check if the stutter still happens in a current Firefox version? If it does, please play audio in a YouTube tab and load pages in another tab during the capture below.\n\nPlease capture a profile:\n\n1. Open `about:logging`.\n2. Under **Log module selection**, choose **\"Media playback\"** in the **Logging preset:** drop-down.\n3. Under **Logging output**, select **\"Logging to the Firefox Profiler\"**.\n4. Click **Start Logging**.\n5. Reload the page. Then do the steps that show the problem.\n6. Click **Stop Logging**. The profile opens in the Firefox Profiler.\n7. Click **Upload Local Profile**. This is the share button.\n8. Copy the share URL. Add it to this bug.\n\nThe [instruction video](https://www.loom.com/share/24ea3a8e3a054c478de94643a0ea8620?sid=87b0ffaa-c4ea-43ce-8107-639f24b747a8) shows these steps.\n\n@alexf_ba124, could you please attach about:support to this bug? Open `about:support`, click \"Copy text to clipboard\", and paste the text in a new comment.",
+  "comment_count": null,
+  "decision": "needs_info",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2019-02-04T14:26:12Z",
+  "fix_tags": [],
+  "issue_type": "audio-output",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": null,
+  "needinfo": [
+   {
+    "name": null,
+    "nick": "alexf_ba124",
+    "role": "reporter"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "awaiting review",
+  "pending_actions": null,
+  "posted": false,
+  "posted_at": null,
+  "priority": "P3",
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261216-080820-5b0002",
+  "security_hold": false,
+  "see_also_add": [],
+  "severity": null,
+  "source": "daily",
+  "started_at": "2026-12-16T08:08:20+00:00",
+  "team": "media",
+  "title": "Slow Page loading, momentarily pauses audio output in different tab"
+ },
+ {
+  "agent_version": "0.1.0+unknown",
+  "asked": [
    "current-release status",
    "media profile",
    "about:support"
@@ -21267,16 +21315,16 @@
   "title": "1080p 60fps YouTube videos with the avc codec stutter with AMD GPU"
  },
  {
-  "agent_version": "d8610edb",
+  "agent_version": "0.1.0+unknown",
   "asked": [
    "media profile",
-   "about:support"
+   "current about:support"
   ],
   "blocks_add": [
    1416090
   ],
   "bug_id": 1526600,
-  "comment": "Thanks for the reports. This bug now also tracks under bug 1416090, the meta bug for dropped video frames.\n\n**Analysis**\n\nThe about:support in comment 1 is from Firefox 65 in 2019. It shows \"Compositing: Basic\" and \"HW_COMPOSITING: disabled by user: Disabled by pref\". Basic compositing draws every video frame in software, so it can drop frames on 60 fps video. The bug has no profile or media log, and the playback pipeline changed a lot since Firefox 65.\n\n**Next steps**\n\n@aus2j, Abhishek and Dvnci, could you please do these steps in a current Firefox release on a 60 fps YouTube video that drops frames?\n\nPlease capture a profile:\n\n1. Open `about:logging`.\n2. Under **Log module selection**, choose **\"Media playback\"** in the **Logging preset:** drop-down.\n3. Under **Logging output**, select **\"Logging to the Firefox Profiler\"**.\n4. Click **Start Logging**.\n5. Reload the page. Then do the steps that show the problem.\n6. Click **Stop Logging**. The profile opens in the Firefox Profiler.\n7. Click **Upload Local Profile**. This is the share button.\n8. Copy the share URL. Add it to this bug.\n\nThe [instruction video](https://www.loom.com/share/24ea3a8e3a054c478de94643a0ea8620?sid=87b0ffaa-c4ea-43ce-8107-639f24b747a8) shows these steps.\n\nAlso attach a new copy of about:support (Help > More troubleshooting information > Copy text to clipboard) to this bug.",
+  "comment": "This bug tracks dropped frames on 60 fps YouTube videos on Windows. It is in the dropped frames meta bug 1416090.\n\n**Analysis**\n\nThe only about:support (comment 1) is from Firefox 65. It shows \"Compositing: Basic\", and the Decision Log says that a pref disables hardware compositing. The media pipeline changed a lot since 2019, so this data does not show the current state. The bug has no media profile, so the cause of the dropped frames is not known.\n\n**Next steps**\n\n@aus2j, Abhishek and Dvnci, could you please test again on the current Firefox release? First, turn on \"Use hardware acceleration when available\" in Settings, then restart Firefox. If the frames still drop on a 60 fps video:\n\nPlease capture a profile:\n\n1. Open `about:logging`.\n2. Under **Log module selection**, choose **\"Media playback\"** in the **Logging preset:** drop-down.\n3. Under **Logging output**, select **\"Logging to the Firefox Profiler\"**.\n4. Click **Start Logging**.\n5. Reload the page. Then do the steps that show the problem.\n6. Click **Stop Logging**. The profile opens in the Firefox Profiler.\n7. Click **Upload Local Profile**. This is the share button.\n8. Copy the share URL. Add it to this bug.\n\nThe [instruction video](https://www.loom.com/share/24ea3a8e3a054c478de94643a0ea8620?sid=87b0ffaa-c4ea-43ce-8107-639f24b747a8) shows these steps.\n\nPlease also paste the about:support text of the current Firefox into a new comment.",
   "comment_count": null,
   "decision": "needs_info",
   "dupe_of": null,
@@ -21314,14 +21362,57 @@
   "regressed_by_add": [],
   "rejected": false,
   "resolution": null,
-  "run_id": "local-20261216-152045-2e016e",
+  "run_id": "local-20261216-080821-237927",
   "security_hold": false,
   "see_also_add": [],
   "severity": null,
   "source": "daily",
-  "started_at": "2026-12-16T15:20:45+00:00",
+  "started_at": "2026-12-16T08:08:21+00:00",
   "team": "media",
   "title": "Youtube 60 FPS Dropped Frames"
+ },
+ {
+  "agent_version": "0.1.0+unknown",
+  "asked": [],
+  "blocks_add": [],
+  "bug_id": 1540519,
+  "comment": "This is the same problem as bug 1537607, which was filed earlier and is still open. Both bugs report that a YouTube video re-buffers when it enters fullscreen or changes size. Both bisect to the same change, bug 1524119, and both have the same VP9 benchmark pref workaround.\n\nNew details from this bug: comment 9 reproduced the problem on Windows 7 and macOS 10.14, but not on Windows 10 or Ubuntu 18.04. Its Windows 7 bisection gave a wider range. Comment 11 found the exact range ending at bug 1524119 on Windows 10, with VP9 at 720p. Comment 11 also reproduced the problem on 66.0.3. Jean-Yves said in comments 4 and 14 that the re-buffer is a choice of the YouTube player.\n\nBug 1934014 (Firefox 139) removed the codec benchmark code, so the `media.benchmark.vp9.*` prefs no longer exist. Now `MediaCapabilities.decodingInfo()` reports every supported VP9 configuration as `smooth`. Nobody has tested this problem on Firefox 139 or later.\n\nThis bug blocks bug 2106116 ([meta] YouTube Performance). Bug 1537607 now blocks bug 1904915 ([meta] YouTube playback problem), and it can also go into bug 2106116.",
+  "comment_count": null,
+  "decision": "duplicate",
+  "dupe_of": 1537607,
+  "error": false,
+  "filed": "2019-03-31T10:27:06Z",
+  "fix_tags": [],
+  "issue_type": "stall-freeze",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": null,
+  "needinfo": [],
+  "needinfo_cleared": 0,
+  "other_bugs": [
+   {
+    "blocks_add": [
+     1904915
+    ],
+    "bug_id": 1537607
+   }
+  ],
+  "outcome": "awaiting review",
+  "pending_actions": null,
+  "posted": false,
+  "posted_at": null,
+  "priority": null,
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": "DUPLICATE",
+  "run_id": "local-20261216-080821-6300d2",
+  "security_hold": false,
+  "see_also_add": [],
+  "severity": null,
+  "source": "daily",
+  "started_at": "2026-12-16T08:08:21+00:00",
+  "team": "media",
+  "title": "youtube buffer reset in fullscreen"
  },
  {
   "agent_version": "d8610edb",
@@ -21409,56 +21500,6 @@
  },
  {
   "agent_version": "d8610edb",
-  "asked": [
-   "current retest",
-   "media profile",
-   "about:support"
-  ],
-  "blocks_add": [
-   1904915
-  ],
-  "bug_id": 1515239,
-  "comment": "This bug has no data from a Firefox build after 2018.\n\n**Analysis**\n\nThe regression range in comment 14 points to bug 1315141, which moved video decoding into the GPU process on Windows. Comment 19 agrees with this. Current Firefox still decodes H.264 with DXVA in the GPU process. But the copy and the present of the decoded frames now use new code. Thus the 2018 results do not show if the problem is still there. The bug is also in bug 1904915, the YouTube playback meta bug.\n\n**Next steps**\n\n@mrbigdoge99, could you please test the two videos from comment 0 again in the current Firefox release, and tell us if they still stutter?\n\nIf they still stutter, please do the steps below while a video stutters.\n\nPlease capture a profile:\n\n1. Open `about:logging`.\n2. Under **Log module selection**, choose **\"Media playback\"** in the **Logging preset:** drop-down.\n3. Under **Logging output**, select **\"Logging to the Firefox Profiler\"**.\n4. Click **Start Logging**.\n5. Reload the page. Then do the steps that show the problem.\n6. Click **Stop Logging**. The profile opens in the Firefox Profiler.\n7. Click **Upload Local Profile**. This is the share button.\n8. Copy the share URL. Add it to this bug.\n\nThe [instruction video](https://www.loom.com/share/24ea3a8e3a054c478de94643a0ea8620?sid=87b0ffaa-c4ea-43ce-8107-639f24b747a8) shows these steps.\n\nAlso, please copy the text of `about:support` and attach it to this bug.",
-  "comment_count": null,
-  "decision": "needs_info",
-  "dupe_of": null,
-  "error": false,
-  "filed": "2018-12-19T02:56:35Z",
-  "fix_tags": [],
-  "issue_type": "performance",
-  "issue_type_note": null,
-  "keywords_add": [],
-  "move_to": null,
-  "needinfo": [
-   {
-    "name": null,
-    "nick": "mrbigdoge99",
-    "role": "reporter"
-   }
-  ],
-  "needinfo_cleared": 0,
-  "other_bugs": [],
-  "outcome": "awaiting review",
-  "pending_actions": null,
-  "posted": false,
-  "posted_at": null,
-  "priority": null,
-  "regressed_by_add": [
-   1315141
-  ],
-  "rejected": false,
-  "resolution": null,
-  "run_id": "local-20261216-152045-661352",
-  "security_hold": false,
-  "see_also_add": [],
-  "severity": null,
-  "source": "daily",
-  "started_at": "2026-12-16T15:20:45+00:00",
-  "team": "media",
-  "title": "1080p 60fps YouTube videos with the avc codec stutter with AMD GPU"
- },
- {
-  "agent_version": "d8610edb",
   "asked": [],
   "blocks_add": [],
   "bug_id": 1532193,
@@ -21533,53 +21574,6 @@
  },
  {
   "agent_version": "d8610edb",
-  "asked": [
-   "media profile",
-   "about:support"
-  ],
-  "blocks_add": [
-   1951155
-  ],
-  "bug_id": 1525000,
-  "comment": "Thanks for the update in comment 15.\n\n**Analysis**\n\nIn 2019, mozregression pointed at bug 1476981, which turned on `dom.ipc.processPriorityManager.enabled` (comment 1). A later change kept a content process at foreground priority while it plays audio. Then the problem went away (comment 6, comment 8). That check, based on the `audio-playing` wake lock, is still in [ProcessPriorityManager.cpp](https://searchfox.org/firefox-main/rev/d5a9ac171453565d163a22c112adadaaf794d8ec/dom/ipc/ProcessPriorityManager.cpp#748). The pref is on by default, and turning it off worked around the problem again in Nightly 76 (comment 10). So the cause of the newer stutter is probably process or thread priority, but no data shows it yet.\n\nThere are two probable causes. First, the tab can lose the wake lock while audio plays, so its process drops to background priority. Second, the process can keep its priority while the page load still delays the thread that fills the audio buffer in [AudioSink.cpp](https://searchfox.org/firefox-main/rev/d5a9ac171453565d163a22c112adadaaf794d8ec/dom/media/mediasink/AudioSink.cpp#468). When that buffer runs dry, Firefox plays silence, which can be the click. This bug now also blocks the audio crackling meta bug 1951155.\n\n**Next steps**\n\nA media profile can show which of the two causes happens at each click. @alexf_ba124, could you please capture a profile while the audio stutters? Play a YouTube or SoundCloud clip in one tab. Then load pages in another tab during the capture.\n\nPlease capture a profile:\n\n1. Open `about:logging`.\n2. Under **Log module selection**, choose **\"Media playback\"** in the **Logging preset:** drop-down.\n3. Under **Logging output**, select **\"Logging to the Firefox Profiler\"**.\n4. Click **Start Logging**.\n5. Reload the page. Then do the steps that show the problem.\n6. Click **Stop Logging**. The profile opens in the Firefox Profiler.\n7. Click **Upload Local Profile**. This is the share button.\n8. Copy the share URL. Add it to this bug.\n\nThe [instruction video](https://www.loom.com/share/24ea3a8e3a054c478de94643a0ea8620?sid=87b0ffaa-c4ea-43ce-8107-639f24b747a8) shows these steps.\n\n@alexf_ba124, could you please attach the full text of about:support to this bug?",
-  "comment_count": null,
-  "decision": "needs_info",
-  "dupe_of": null,
-  "error": false,
-  "filed": "2019-02-04T14:26:12Z",
-  "fix_tags": [],
-  "issue_type": "audio-output",
-  "issue_type_note": null,
-  "keywords_add": [],
-  "move_to": null,
-  "needinfo": [
-   {
-    "name": null,
-    "nick": "alexf_ba124",
-    "role": "reporter"
-   }
-  ],
-  "needinfo_cleared": 0,
-  "other_bugs": [],
-  "outcome": "awaiting review",
-  "pending_actions": null,
-  "posted": false,
-  "posted_at": null,
-  "priority": "P3",
-  "regressed_by_add": [],
-  "rejected": false,
-  "resolution": null,
-  "run_id": "local-20261216-152045-ad9d57",
-  "security_hold": false,
-  "see_also_add": [],
-  "severity": null,
-  "source": "daily",
-  "started_at": "2026-12-16T15:20:45+00:00",
-  "team": "media",
-  "title": "Slow Page loading, momentarily pauses audio output in different tab"
- },
- {
-  "agent_version": "d8610edb",
   "asked": [],
   "blocks_add": [],
   "bug_id": 1195790,
@@ -21649,67 +21643,6 @@
   "started_at": "2026-12-16T15:20:45+00:00",
   "team": "media",
   "title": "[meta] High power consumption when using the HTML5 player on Youtube."
- },
- {
-  "agent_version": "d8610edb",
-  "asked": [
-   "retest on release",
-   "media profile",
-   "about:support",
-   "Stats for nerds codec"
-  ],
-  "blocks_add": [
-   1904915
-  ],
-  "bug_id": 1540519,
-  "comment": "Thanks for the bisection in comment 11.\n\n**Analysis**\n\nBug 1524119 changed only the `smooth` answer of `MediaCapabilities.decodingInfo()` for VP9. It did not change decoding, buffering or Media Source Extensions. Firefox has no fullscreen or resize step that removes buffered media data, and `changeType()` and `abort()` keep the buffered frames. So the probable cause is that YouTube saw VP9 as \"not smooth\" at the fullscreen size, removed its buffer and loaded a new stream. On macOS, the VP9 benchmark did not run on Intel GPUs, so VP9 at 480p and above was never \"smooth\" there. This agrees with the macOS reproduction in comment 9.\n\nBug 1934014 removed the VP9 benchmark in Firefox 139. Now [MediaCapabilities.cpp](https://searchfox.org/firefox-main/rev/d5a9ac171453565d163a22c112adadaaf794d8ec/dom/media/mediacapabilities/MediaCapabilities.cpp#1001-1019) always reports `smooth` as true. It reports `powerEfficient` as false for software decoding above 640x480. Thus the 2019 trigger is gone, but it is not known if the problem still occurs.\n\n**Next steps**\n\nAJ, Alice and @KillerQ13, could you please test this again on the current Firefox release? If the buffer still resets in fullscreen:\n\nPlease capture a profile:\n\n1. Open `about:logging`.\n2. Under **Log module selection**, choose **\"Media playback\"** in the **Logging preset:** drop-down.\n3. Under **Logging output**, select **\"Logging to the Firefox Profiler\"**.\n4. Click **Start Logging**.\n5. Reload the page. Then do the steps that show the problem.\n6. Click **Stop Logging**. The profile opens in the Firefox Profiler.\n7. Click **Upload Local Profile**. This is the share button.\n8. Copy the share URL. Add it to this bug.\n\nThe [instruction video](https://www.loom.com/share/24ea3a8e3a054c478de94643a0ea8620?sid=87b0ffaa-c4ea-43ce-8107-639f24b747a8) shows these steps.\n\nAlso attach the text of `about:support` to this bug.\n\nAlso add the codec and the resolution from YouTube \"Stats for nerds\", before and after the switch to fullscreen.\n\nThis bug is now in the YouTube playback meta bug 1904915.",
-  "comment_count": null,
-  "decision": "needs_info",
-  "dupe_of": null,
-  "error": false,
-  "filed": "2019-03-31T10:27:06Z",
-  "fix_tags": [],
-  "issue_type": "stall-freeze",
-  "issue_type_note": null,
-  "keywords_add": [],
-  "move_to": null,
-  "needinfo": [
-   {
-    "name": "AJ",
-    "nick": "akshay.jangid88",
-    "role": "reporter"
-   },
-   {
-    "name": "Alice0775 White",
-    "nick": "alice0775",
-    "role": "other"
-   },
-   {
-    "name": null,
-    "nick": "KillerQ13",
-    "role": "other"
-   }
-  ],
-  "needinfo_cleared": 0,
-  "other_bugs": [],
-  "outcome": "awaiting review",
-  "pending_actions": null,
-  "posted": false,
-  "posted_at": null,
-  "priority": null,
-  "regressed_by_add": [],
-  "rejected": false,
-  "resolution": null,
-  "run_id": "local-20261216-152045-ca1472",
-  "security_hold": false,
-  "see_also_add": [
-   1934014
-  ],
-  "severity": null,
-  "source": "daily",
-  "started_at": "2026-12-16T15:20:45+00:00",
-  "team": "media",
-  "title": "youtube buffer reset in fullscreen"
  },
  {
   "agent_version": "d8610edb",
