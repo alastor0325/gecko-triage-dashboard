@@ -27181,5 +27181,281 @@
   "started_at": "2026-12-22T15:20:39+00:00",
   "team": "media",
   "title": "VA-API VP9 hardware decoding fails on hybrid AMD Polaris + NVIDIA Volta system due to EGL/DMA-BUF import failure"
+ },
+ {
+  "agent_version": "0.1.2+unknown",
+  "asked": [],
+  "blocks_add": [],
+  "bug_id": 1964852,
+  "comment": "Thanks for the timeline in comments 8 and 9.\n\n**Analysis**\n\nThe problem stopped on November 19, 2025, and Firefox stayed at 144.0.2 until January 15, 2026. So no change in Firefox explains the stop. A change on the YouTube side, or in the system, can explain it. The attached journal does not show which process held the 23.6 GB of shared memory. Comments 4 and 5 show one content process that grew to 5.5 GB and 3 GB. No profile or memory report shows the cause.\n\nNo fix in Firefox is known, so this bug stays open. It is marked as stalled because nobody can collect new data now. Bug 1904915 (YouTube playback) tracks it.\n\n**Next steps**\n\nThe data in comment 7 can still show the cause if the freeze and the memory growth come back. A profile and an `about:memory` report, taken while the memory grows, are the most useful. Comment 7 gives the steps for both.",
+  "comment_count": 10,
+  "decision": "stalled",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2025-05-06T23:45:20Z",
+  "fix_tags": [],
+  "issue_type": "performance",
+  "issue_type_note": null,
+  "keywords_add": [
+   "stalled"
+  ],
+  "move_to": null,
+  "needinfo": [],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-23T15:41:54Z",
+  "priority": null,
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261223-080618-8c9951",
+  "security_hold": false,
+  "see_also_add": [],
+  "severity": null,
+  "source": "daily",
+  "started_at": "2026-12-23T08:06:18+00:00",
+  "team": "media",
+  "title": "YouTube video yields out of memory (triggering oom-killer) after image freezes"
+ },
+ {
+  "agent_version": "1127d97a",
+  "asked": [],
+  "blocks_add": [
+   2049891
+  ],
+  "bug_id": 2109393,
+  "comment": "Thanks for the bisection. It makes this bug a regression in Firefox 162.\n\n**Analysis**\n\nThe mozregression range is one autoland push from 2026-11-09. It has the MP4 demuxer changes of bug 2072130 and bug 2080453. The other commits in the push change only tests.\n\n- Bug 2072130 changes `MP4TrackDemuxer::GetNextSample` in [MP4Demuxer.cpp](https://searchfox.org/firefox-main/rev/502de4428829783d636b92c76b856cb51246b84b/dom/media/mp4/MP4Demuxer.cpp#524). On platforms other than macOS, an H.264 I-frame that is not an IDR frame no longer counts as a keyframe. ESR accepted every I-frame.\n- `H264::GetFrameType` in [H264.cpp](https://searchfox.org/firefox-main/rev/502de4428829783d636b92c76b856cb51246b84b/dom/media/platforms/agnostic/bytestreams/H264.cpp#1139) returns `I_FRAME_OTHER` for a plain I-slice. It also returns it for a recovery point SEI that comes before an IDR slice in the same sample.\n- Bug 2080453 changes `MP4TrackDemuxer::Seek` in [MP4Demuxer.cpp](https://searchfox.org/firefox-main/rev/502de4428829783d636b92c76b856cb51246b84b/dom/media/mp4/MP4Demuxer.cpp#385-499) and the keyframe map in [SampleIterator.cpp](https://searchfox.org/firefox-main/rev/502de4428829783d636b92c76b856cb51246b84b/dom/media/mp4/SampleIterator.cpp#397). When the codec check rejects a sync sample from the container, the seek tries earlier entries. Then an exhaustive scan reads each sample up to the next keyframe that the check accepts.\n\nEach read in that scan is less than 1 MB after the current download position. Thus MediaCache continues the open HTTP response and does not start a new range request (`SEEK_VS_READ_THRESHOLD` in [MediaCache.cpp](https://searchfox.org/firefox-main/rev/502de4428829783d636b92c76b856cb51246b84b/dom/media/MediaCache.cpp#1458-1466)). The numbers in comment 0 agree: 1600 s at 2 Mbit/s is about 400 MB, and the reporter saw 417 MB.\n\nThe probable trigger is that the sync samples of this file are non-IDR I-frames or IDR frames after a recovery point SEI. Nobody has examined the file yet, so this is not confirmed. A `MOZ_LOG=MediaDemuxer:5` log of one seek can confirm it with the lines \"Keyframe info was wrong, enable exhaustive scan\" or \"Mark not keyframe\".\n\n**Fix direction**\n\nSuggest a limit on the backward retry and the exhaustive scan, in samples or bytes. After the limit, the seek can use the nearest container sync sample, as before Firefox 162. Another option is that `GetFrameType` prefers an IDR slice over an earlier recovery point SEI in the same sample. A progressive (non-fragmented) open-GOP H.264 file in `test_seek_between_keyframes.html` can show the fix. Bug 2104818 is a related report about the same MediaCache threshold. This bug blocks bug 2049891 (video decoding and seeking performance).\n\nThomas, could you please look at this regression from your changes in bug 2072130 and bug 2080453?",
+  "comment_count": 2,
+  "decision": "analyzed",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-12-23T14:44:52Z",
+  "fix_tags": [],
+  "issue_type": "performance",
+  "issue_type_note": null,
+  "keywords_add": [
+   "regression"
+  ],
+  "move_to": null,
+  "needinfo": [
+   {
+    "name": "Thomas Nibler",
+    "nick": "tnibler",
+    "role": "other"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-23T15:40:04Z",
+  "priority": "P2",
+  "regressed_by_add": [
+   2072130,
+   2080453
+  ],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261223-152035-7e2bab",
+  "security_hold": false,
+  "see_also_add": [
+   2104818
+  ],
+  "severity": "S3",
+  "source": "daily",
+  "started_at": "2026-12-23T15:20:35+00:00",
+  "team": "media",
+  "title": "[Regression] Seeking in a progressive H.264 MP4 reads every sample from the start of the file, despite valid keyframes"
+ },
+ {
+  "agent_version": "1127d97a",
+  "asked": [
+   "media profile capture",
+   "about:support",
+   "audio output device",
+   "private browsing check"
+  ],
+  "blocks_add": [
+   1951155
+  ],
+  "bug_id": 2109180,
+  "comment": "Thanks for the report. Bug 1923203 describes a similar audio problem on YouTube after a skip with the arrow keys. This bug is under meta bug 1951155 (audio crackling).\n\n**Next steps**\n\nPlease capture a profile:\n\n1. Open `about:logging`.\n2. Under **Log module selection**, choose **\"Media playback\"** in the **Logging preset:** drop-down.\n3. Under **Logging output**, select **\"Logging to the Firefox Profiler\"**.\n4. Click **Start Logging**.\n5. Reload the page. Then do the steps that show the problem.\n6. Click **Stop Logging**. The profile opens in the Firefox Profiler.\n7. Click **Upload Local Profile**. This is the share button.\n8. Copy the share URL. Add it to this bug.\n\nThe [instruction video](https://www.loom.com/share/24ea3a8e3a054c478de94643a0ea8620?sid=87b0ffaa-c4ea-43ce-8107-639f24b747a8) shows these steps.\n\nSam, could you please paste the contents of `about:support` into this bug?\n\nSam, could you please tell us the audio output device, for example speakers, wired headphones or a Bluetooth headset?\n\nSam, does this happen in Private Browsing mode?",
+  "comment_count": 2,
+  "decision": "needs_info",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-12-23T01:57:12Z",
+  "fix_tags": [],
+  "issue_type": "audio-output",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": null,
+  "needinfo": [
+   {
+    "name": "Sam",
+    "nick": "sam123",
+    "role": "reporter"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-23T15:40:39Z",
+  "priority": "P3",
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261223-152035-a69905",
+  "security_hold": false,
+  "see_also_add": [
+   1923203
+  ],
+  "severity": "S3",
+  "source": "daily",
+  "started_at": "2026-12-23T15:20:35+00:00",
+  "team": "media",
+  "title": "Popping sound when skipping 5 seconds with arrow keys on YouTube."
+ },
+ {
+  "agent_version": "1127d97a",
+  "asked": [],
+  "blocks_add": [],
+  "bug_id": 2106713,
+  "comment": null,
+  "comment_count": null,
+  "decision": "watching",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-12-17T02:52:42Z",
+  "fix_tags": [],
+  "issue_type": "stall-freeze",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": null,
+  "needinfo": [],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "no_action",
+  "pending_actions": null,
+  "posted": false,
+  "posted_at": null,
+  "priority": null,
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261223-152035-d2893b",
+  "security_hold": false,
+  "see_also_add": [],
+  "severity": null,
+  "source": "daily",
+  "started_at": "2026-12-23T15:20:35+00:00",
+  "team": "media",
+  "title": "AV1 decoding on Firefox Linux stutters then fails"
+ },
+ {
+  "agent_version": "1127d97a",
+  "asked": [
+   "OS and version",
+   "system timezone",
+   "RFP/FPP pref state",
+   "VPN-off result"
+  ],
+  "blocks_add": [],
+  "bug_id": 2108951,
+  "comment": "**Analysis**\n\nThis report and bug 2101361 show the same error at the same point, but the trigger is not yet the same. In bug 2101361 comment 36, the failure needs a UTC or GMT timezone in JavaScript and an available screen that equals the full screen. resistFingerprinting gives both, and Linux with a UTC system timezone also gives both. A VPN changes the IP address location, not the timezone that Firefox reports. The patches in bug 2101361 change only resistFingerprinting, so they cannot fix a VPN case without resistFingerprinting.\n\nThe fix by a change of the VPN location suggests that a YouTube server check uses the IP address region. That check is not Firefox code. No media log or profile is on this bug, so a media pipeline cause is not known. The bug stays on the YouTube meta bug 1904915.\n\n**Next steps**\n\nAsher, could you please ask the Reddit reporter for these four facts?\n\n1. The OS and the Firefox version.\n2. The system timezone.\n3. The value of `privacy.resistFingerprinting` and `privacy.fingerprintingProtection` in `about:config`.\n4. Whether the problem also occurs with the VPN off.\n\nA UTC timezone on Linux, or resistFingerprinting on, puts this report in the scope of bug 2101361. Other values point to a YouTube server check.",
+  "comment_count": 1,
+  "decision": "needs_info",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-12-22T15:53:39Z",
+  "fix_tags": [],
+  "issue_type": "stall-freeze",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": null,
+  "needinfo": [
+   {
+    "name": "Asher Gevisser",
+    "nick": "agevisser",
+    "role": "reporter"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-23T15:41:16Z",
+  "priority": "P3",
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261223-152035-d67324",
+  "security_hold": false,
+  "see_also_add": [],
+  "severity": "S3",
+  "source": "daily",
+  "started_at": "2026-12-23T15:20:35+00:00",
+  "team": "media",
+  "title": "YouTube playback stops after ~60-90 seconds with \"Something went wrong\" while using a VPN (possible duplicate of bug 2101361)"
+ },
+ {
+  "agent_version": "1127d97a",
+  "asked": [
+   "SDR display codec"
+  ],
+  "blocks_add": [
+   1758786
+  ],
+  "bug_id": 2029122,
+  "comment": "Thanks for the profile and the screenshot.\n\n**Analysis**\n\nThe bottleneck is software AV1 decoding, not the HDR compositor path. The screenshot shows `av01.0.13M.10` at 3840x2160@60, smpte2084 (PQ) / bt2020, with 3163 of 3297 frames dropped. Neither the Intel UHD 630 nor the Quadro T2000 has an AV1 hardware decoder.\n\nThe probable cause is that Firefox tells YouTube that AV1 is hardware decoded on this machine. In the profile, the GPU process logs \"Support AV_CODEC_ID_AV1 for hw decoding\". MediaCapabilities then answers `supported:true smooth:true powerEfficient:true` for AV1 4K60 10-bit, so YouTube picks AV1. When the decoder starts, the GPU process cannot decode AV1, and WMF logs \"Use VP8/VP9/AV1 MFT only if HW acceleration is available\". Playback falls back to dav1d in the RDD process at about 90 ms per frame, which gives about 36 fps against 60 fps.\n\nIn the code, the Windows branch of `FFmpegDecoderModule::Init` lists AV1 as hardware capable from `gfxVars::UseAV1HwDecode()` and the libavcodec D3D11VA config only ([FFmpegDecoderModule.h](https://searchfox.org/firefox-main/rev/502de4428829783d636b92c76b856cb51246b84b/dom/media/platforms/ffmpeg/FFmpegDecoderModule.h#90)). It does not ask the D3D11 video device for the AV1 decoder profile. The WMF module in the GPU process has the same gap, which is bug 1859368 ([WMFDecoderModule.cpp](https://searchfox.org/firefox-main/rev/502de4428829783d636b92c76b856cb51246b84b/dom/media/platforms/wmf/WMFDecoderModule.cpp#88)). [MediaCapabilities.cpp](https://searchfox.org/firefox-main/rev/502de4428829783d636b92c76b856cb51246b84b/dom/media/mediacapabilities/MediaCapabilities.cpp#1018) sets `powerEfficient` from that hardware answer.\n\nThe profile does not support the zero-copy theory of comment 1 for this case. Earlier in the same profile, VP9 Profile 2 HDR at 1440p was hardware decoded in the GPU process with no dropped frames. The GPU process Renderer is not saturated.\n\nA suggested fix direction: list AV1 and VP9 as hardware capable only when the D3D11 video device has the matching decoder profile. `D3D11DXVA2Manager::CanCreateDecoder` can do this check. MediaCapabilities would then report `powerEfficient:false` for AV1 here. This bug stays in the HDR meta bug 1902427 and now also blocks the MediaCapabilities meta bug 1758786.\n\nThis cause does not yet explain why the internal non-HDR display played well in comment 0. YouTube possibly sends a different format to that display.\n\n**Next steps**\n\nCatalin, could you please play the same video on the internal non-HDR display and add the codec line from \"Stats for nerds\"?\n\nAlex, could you please look at the AV1 hardware support report on Windows in the GPU process and in MediaCapabilities?",
+  "comment_count": null,
+  "decision": "needs_info",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-04-03T11:02:05Z",
+  "fix_tags": [],
+  "issue_type": "codec-support",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": null,
+  "needinfo": [
+   {
+    "name": "Catalin Sasca, Desktop Test Engineering",
+    "nick": "csasca",
+    "role": "reporter"
+   },
+   {
+    "name": "az",
+    "nick": "az",
+    "role": "other"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "awaiting review",
+  "pending_actions": null,
+  "posted": false,
+  "posted_at": null,
+  "priority": null,
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261223-152035-e1ca7c",
+  "security_hold": false,
+  "see_also_add": [
+   1859368
+  ],
+  "severity": null,
+  "source": "daily",
+  "started_at": "2026-12-23T15:20:35+00:00",
+  "team": "media",
+  "title": "[Win] YouTube videos on 4k60 with HDR have massive stutters and frame drops"
  }
 ]
