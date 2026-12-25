@@ -27672,5 +27672,94 @@
   "started_at": "2026-12-24T15:20:34+00:00",
   "team": "media",
   "title": "Extend Web Speech to perform recognition on AudioData, non-real-time"
+ },
+ {
+  "agent_version": "e159fbd3",
+  "asked": [
+   "media profile",
+   "about:support"
+  ],
+  "blocks_add": [],
+  "bug_id": 2110166,
+  "comment": "Thanks for the detailed measurements and the two memory reports.\n\n**Analysis**\n\nBoth about:memory reports come from before a spike. So they show only the slow growth. In the huya.com content process, the media memory is small: `explicit/media` grows from 3.4 MB to 7.6 MB, and decoded video stays at 0 MB.\n\nThe slow growth is in the page's own JavaScript and DOM. JS `Object` memory grows from 18 MB to 162 MB. Orphan DOM nodes grow from 0 MB to 114 MB. Free JS GC buffers reach 484 MB in 164,305 regions.\n\nThe second report also shows a new WebAssembly memory with a 4 GB address reservation. On Windows, a WebAssembly memory or a very large `ArrayBuffer` can commit memory before the page writes to it. One garbage collection then frees it at once. This is one probable explanation for the 105 GB spike and the fast drop. A leak in the media pipeline, as in bug 2101295, is the other one. The reports cannot show which one it is.\n\n**Next steps**\n\n@villed527, could you please record the next spike from the first load of the stream? Stop the capture early in the climb, before the system runs out of memory.\n\nPlease capture a profile:\n\n1. Open `about:logging`.\n2. Under **Log module selection**, choose **\"Media playback\"** in the **Logging preset:** drop-down.\n3. Under **Logging output**, select **\"Logging to the Firefox Profiler\"**.\n4. Click **Start Logging**.\n5. Reload the page. Then do the steps that show the problem.\n6. Click **Stop Logging**. The profile opens in the Firefox Profiler.\n7. Click **Upload Local Profile**. This is the share button.\n8. Copy the share URL. Add it to this bug.\n\nThe [instruction video](https://www.loom.com/share/24ea3a8e3a054c478de94643a0ea8620?sid=87b0ffaa-c4ea-43ce-8107-639f24b747a8) shows these steps.\n\n@villed527, could you please also attach the text of `about:support` (click **Copy text to clipboard**)?",
+  "comment_count": 4,
+  "decision": "needs_info",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-12-25T15:07:48Z",
+  "fix_tags": [],
+  "issue_type": "performance",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": null,
+  "needinfo": [
+   {
+    "name": null,
+    "nick": "villed527",
+    "role": "reporter"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-25T15:30:35Z",
+  "priority": "P3",
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261225-152032-5654d4",
+  "security_hold": false,
+  "see_also_add": [],
+  "severity": "S2",
+  "source": "daily",
+  "started_at": "2026-12-25T15:20:32+00:00",
+  "team": "media",
+  "title": "Single content process on a huya.com live stream balloons to 105 GB commit charge in ~3 min, exhausts Windows commit space and hard-hangs the OS"
+ },
+ {
+  "agent_version": "e159fbd3",
+  "asked": [],
+  "blocks_add": [],
+  "bug_id": 2110138,
+  "comment": "This crash is in the GTK widget code, not in the media code, so this bug moves to Core :: Widget: Gtk. The owner comes from [moz.build](https://searchfox.org/firefox-main/rev/878c1c96d85577adc5109424749cafb2035bdb83/widget/gtk/moz.build#5).\n\n**Analysis**\n\nThe crash report shows a call to address 0x0 on the WebRender \"Renderer\" thread. The system is Linux arm64 on a Raspberry Pi 5 kernel, with Mesa EGL on Wayland. Nightly 164 has one crash, and no other bug has this signature.\n\nThe code confirms the probable cause in comment 0:\n\n- `DMABufSurfaceYUV::CreateTexture` uses the copy fallback when the zero-copy import of a linear P010 or P016 plane fails ([DMABufSurface.cpp](https://searchfox.org/firefox-main/rev/878c1c96d85577adc5109424749cafb2035bdb83/widget/gtk/DMABufSurface.cpp#2097-2100)).\n- `CreateTextureViaCopyP010` calls `fCopyImageSubData` and does not check `IsSupported(GLFeature::copy_image)` ([DMABufSurface.cpp](https://searchfox.org/firefox-main/rev/878c1c96d85577adc5109424749cafb2035bdb83/widget/gtk/DMABufSurface.cpp#2129)).\n- `GLContext` loads `fCopyImageSubData` only when `copy_image` is supported ([GLContext.cpp](https://searchfox.org/firefox-main/rev/878c1c96d85577adc5109424749cafb2035bdb83/gfx/gl/GLContext.cpp#1142-1146)). The wrapper calls the pointer with no null check ([GLContext.h](https://searchfox.org/firefox-main/rev/878c1c96d85577adc5109424749cafb2035bdb83/gfx/gl/GLContext.h#3159)).\n- `CreateTextureViaCopyYUV` has the same unchecked call for NV12 ([DMABufSurface.cpp](https://searchfox.org/firefox-main/rev/878c1c96d85577adc5109424749cafb2035bdb83/widget/gtk/DMABufSurface.cpp#2152)).\n\nThe crash report does not give the GL version, so it is not known if this context lacks `copy_image`. Bug 2021722 added both copy functions. A fix direction is to check `copy_image` before both copy fallbacks. Then `CreateTexture` returns false, and `NativeLayerWaylandExternal::AttachExternalImage` already handles that failure.\n\n**Next steps**\n\nTymur already has a needinfo from comment 0. Martin, could you please look at this crash in the Wayland SHM to DMABuf upload path?",
+  "comment_count": 1,
+  "decision": "wrong_component",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-12-25T13:05:47Z",
+  "fix_tags": [],
+  "issue_type": "video-rendering",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": "Core :: Widget: Gtk",
+  "needinfo": [
+   {
+    "name": "Martin Str\u00e1nsk\u00fd",
+    "nick": "stransky",
+    "role": "other"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-25T15:31:03Z",
+  "priority": null,
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261225-152032-f7b784",
+  "security_hold": false,
+  "see_also_add": [
+   2021722
+  ],
+  "severity": null,
+  "source": "daily",
+  "started_at": "2026-12-25T15:20:32+00:00",
+  "team": "media",
+  "title": "Crash in [@ @0x0 | DMABufSurfaceYUV::CreateTextureViaCopyP010]"
  }
 ]

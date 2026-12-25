@@ -1515,7 +1515,7 @@
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
-  "open": true,
+  "open": false,
   "severity": "S3"
  },
  "2085701": {
@@ -2853,6 +2853,18 @@
   "fix_tags": [],
   "open": true,
   "severity": "S3"
+ },
+ "2110138": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "--"
+ },
+ "2110166": {
+  "assigned": false,
+  "fix_tags": [],
+  "open": true,
+  "severity": "S2"
  },
  "733293": {
   "assigned": false,
