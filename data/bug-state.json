@@ -2476,7 +2476,7 @@
   "severity": "S3"
  },
  "2103643": {
-  "assigned": false,
+  "assigned": true,
   "fix_tags": [
    "[gecko-triage:easy-fix]",
    "[gecko-triage:gfb-candidate]"
@@ -2653,7 +2653,7 @@
   "severity": "S3"
  },
  "2105858": {
-  "assigned": false,
+  "assigned": true,
   "fix_tags": [],
   "open": true,
   "severity": "S4"
