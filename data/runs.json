@@ -26997,7 +26997,7 @@
   "blocks_add": [],
   "bug_id": 2099271,
   "comment": null,
-  "comment_count": null,
+  "comment_count": 5,
   "decision": "analyzed",
   "dupe_of": null,
   "error": false,
@@ -27010,10 +27010,10 @@
   "needinfo": [],
   "needinfo_cleared": 0,
   "other_bugs": [],
-  "outcome": "awaiting review",
+  "outcome": "posted",
   "pending_actions": null,
-  "posted": false,
-  "posted_at": null,
+  "posted": true,
+  "posted_at": "2026-12-28T18:36:37Z",
   "priority": null,
   "regressed_by_add": [],
   "rejected": false,
@@ -27761,5 +27761,521 @@
   "started_at": "2026-12-25T15:20:32+00:00",
   "team": "media",
   "title": "Crash in [@ @0x0 | DMABufSurfaceYUV::CreateTextureViaCopyP010]"
+ },
+ {
+  "agent_version": "0.1.2+unknown",
+  "asked": [
+   "media profile",
+   "site or tab",
+   "recycle-allocator pref test",
+   "about:support"
+  ],
+  "blocks_add": [
+   1766429
+  ],
+  "bug_id": 2110214,
+  "comment": "Thanks for the detailed measurements.\n\n**Analysis**\n\nOn Linux, the GPU process is off by default, so the video bridge from RDD ends in the parent process. This explains why the mappings are in RDD and the parent only. The VP9 software decoder (the \"vpx tile worker\" threads) copies each frame into a 1 MiB shared memory buffer on that bridge, in [SharedPlanarYCbCrImage.cpp](https://searchfox.org/firefox-main/rev/76881a5ec75f46263b00a2feb9d2d513c922b342/gfx/layers/ipc/SharedPlanarYCbCrImage.cpp#142). Each decoder in [RemoteVideoDecoder.cpp](https://searchfox.org/firefox-main/rev/76881a5ec75f46263b00a2feb9d2d513c922b342/dom/media/ipc/RemoteVideoDecoder.cpp#316) gets a recycle pool of 5 buffers. Each pooled buffer keeps a strong reference to its pool, in [TextureClientRecycleAllocator.cpp](https://searchfox.org/firefox-main/rev/76881a5ec75f46263b00a2feb9d2d513c922b342/gfx/layers/client/TextureClientRecycleAllocator.cpp#201).\n\nA probable explanation of the +6 per cycle is that one frame outlives each decoder and keeps its pool of 5 buffers alive. RDD releases a frame only when the content process tells it to, or when the tab closes. This matches the bulk release. The holder of the surviving frame is not known yet. It is also not known if the frames ever reached the screen. Bug 2067925 is a different problem: its fix is in Firefox 162.\n\n**Next steps**\n\nPlease capture a profile:\n\n1. Open `about:logging`.\n2. Under **Log module selection**, choose **\"Media playback\"** in the **Logging preset:** drop-down.\n3. Under **Logging output**, select **\"Logging to the Firefox Profiler\"**.\n4. Click **Start Logging**.\n5. Reload the page. Then do the steps that show the problem.\n6. Click **Stop Logging**. The profile opens in the Firefox Profiler.\n7. Click **Upload Local Profile**. This is the share button.\n8. Copy the share URL. Add it to this bug.\n\nThe [instruction video](https://www.loom.com/share/24ea3a8e3a054c478de94643a0ea8620?sid=87b0ffaa-c4ea-43ce-8107-639f24b747a8) shows these steps.\n\n@auneu, could you please do the capture on the tab that causes the growth? The profile shows when each decoder starts and stops, and which media path the site uses.\n\n@auneu, could you please name the site, or the tab that `about:processes` shows as active during the growth?\n\n@auneu, could you please do one test with a pref? Steps:\n\n1. Open `about:config` and set `layers.recycle-allocator-rdd` to `false`.\n2. Close every Firefox window and start Firefox again.\n3. Open the same page and count the new 1 MiB mappings per cycle as before.\n4. Set the pref back to `true` and restart.\n\nA result of +1 per cycle means that one surviving frame keeps the pool alive. A result of +6 means that six frames survive.\n\n@auneu, could you please attach the text of `about:support` to this bug?",
+  "comment_count": 2,
+  "decision": "needs_info",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-12-25T18:38:53Z",
+  "fix_tags": [],
+  "issue_type": "performance",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": null,
+  "needinfo": [
+   {
+    "name": null,
+    "nick": "auneu",
+    "role": "reporter"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-28T18:24:28Z",
+  "priority": "P2",
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261226-080836-199be8",
+  "security_hold": false,
+  "see_also_add": [],
+  "severity": "S3",
+  "source": "daily",
+  "started_at": "2026-12-26T08:08:36+00:00",
+  "team": "media",
+  "title": "[Linux] RDD retains 12.6 GiB in 1 MiB mozilla-ipc mappings shared with the parent process"
+ },
+ {
+  "agent_version": "0.1.2+unknown",
+  "asked": [
+   "media profile",
+   "about:support",
+   "install type"
+  ],
+  "blocks_add": [
+   1766429
+  ],
+  "bug_id": 2110292,
+  "comment": "Thanks for the two sample files.\n\n**Analysis**\n\nBoth files have xHE-AAC (USAC) audio at 44.1 kHz stereo. The video in breaks-on-seek.mp4 is H.264, and the video in breaks-on-2s.mp4 is AV1. On Linux, Firefox sends this audio to the system FFmpeg library through FFmpegAudioDecoder, with no xHE-AAC check ([FFmpegAudioDecoder.cpp](https://searchfox.org/firefox-main/rev/76881a5ec75f46263b00a2feb9d2d513c922b342/dom/media/platforms/ffmpeg/FFmpegAudioDecoder.cpp#563)). Bug 2027445 asks for official xHE-AAC support on Linux.\n\nThe probable cause of the freeze after a seek: the MP4 demuxer marks every audio sample as a keyframe ([SampleIterator.cpp](https://searchfox.org/firefox-main/rev/76881a5ec75f46263b00a2feb9d2d513c922b342/dom/media/mp4/SampleIterator.cpp#687)). In xHE-AAC, only independent frames can start decoding. In these files, they come about every 2 seconds (33 of 1733 frames, and 25 of 1288 frames). A seek can land on a dependent frame, so the decoder fails on it. Bug 1982387 lists \"only seek to key frames\" for xHE-AAC, but its patches did not land.\n\nThe probable cause of the freeze at 2 seconds is different. An offline replay with FFmpeg 7.1 fails on the frame at 2.206 s with \"not yet implemented\". After an audio decode error, MediaFormatReader flushes the audio decoder and continues with the next frame ([MediaFormatReader.cpp](https://searchfox.org/firefox-main/rev/76881a5ec75f46263b00a2feb9d2d513c922b342/dom/media/MediaFormatReader.cpp#2684-2730)). The flush removes the state that the next dependent frames need. Thus they fail too, and the fourth error in a row is fatal (`media.audio-max-decode-error` is 3 on release).\n\nRight after a seek, the reader seeks back to the same frame, so the same error repeats. The ffmpeg command line does not flush after an error, which explains why it plays the files.\n\nThe fix direction: find the xHE-AAC independent frames from the bitstream for seeking. Also, after an xHE-AAC decode error, skip to the next independent frame and do not only flush. This replay used FFmpeg 7.1, not the FFmpeg 9.1 on the affected system, so a log is necessary to confirm it.\n\n**Next steps**\n\n@nospam, could you please capture a profile while each file freezes?\n\nPlease capture a profile:\n\n1. Open `about:logging`.\n2. Under **Log module selection**, choose **\"Media playback\"** in the **Logging preset:** drop-down.\n3. Under **Logging output**, select **\"Logging to the Firefox Profiler\"**.\n4. Click **Start Logging**.\n5. Reload the page. Then do the steps that show the problem.\n6. Click **Stop Logging**. The profile opens in the Firefox Profiler.\n7. Click **Upload Local Profile**. This is the share button.\n8. Copy the share URL. Add it to this bug.\n\nThe [instruction video](https://www.loom.com/share/24ea3a8e3a054c478de94643a0ea8620?sid=87b0ffaa-c4ea-43ce-8107-639f24b747a8) shows these steps.\n\nPlease also attach the text of `about:support` to this bug. Please also say how Firefox is installed: a distribution package, the Mozilla download, Flatpak or Snap.",
+  "comment_count": 4,
+  "decision": "needs_info",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-12-26T02:56:40Z",
+  "fix_tags": [],
+  "issue_type": "stall-freeze",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": null,
+  "needinfo": [
+   {
+    "name": null,
+    "nick": "nospam",
+    "role": "reporter"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-28T18:25:06Z",
+  "priority": "P3",
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261226-080836-628edf",
+  "security_hold": false,
+  "see_also_add": [
+   1982387,
+   2027445
+  ],
+  "severity": "S3",
+  "source": "daily",
+  "started_at": "2026-12-26T08:08:36+00:00",
+  "team": "media",
+  "title": "xHE-AAC playback freezes"
+ },
+ {
+  "agent_version": "0.1.2+unknown",
+  "asked": [
+   "about:memory during spike",
+   "clean-profile test"
+  ],
+  "blocks_add": [],
+  "bug_id": 2110166,
+  "comment": "Thanks for the about:support text and the corrections.\n\n**Analysis**\n\nabout:support shows no media pref that can explain the spike. Hardware decoding is available, and `media.hardware-video-decoding.failed` is `false`.\n\nA correction to comment 4: the 4 GB WebAssembly figure is `wasm-guard-pages`, which is a reservation and is not committed. Only 16 MB of that WebAssembly memory is committed. So the reservation alone cannot explain the 105 GB commit.\n\nBoth about:memory reports come from content process 7376, not from the processes that spiked (21972 and 26220). In them, `explicit/media` stays below 8 MB, and the media resources are reported normally. The slow growth of about 850 MB/h is in page JavaScript and orphan DOM nodes. The cause of the fast spike is not known yet. One possible cause is a large page allocation, for example `ArrayBuffer` data that the page never writes. Another is a demux loop in the Media Source Extensions path, as in bug 2101295.\n\nTampermonkey userscripts run in the huya.com frames. Extensions are off in private windows by default, so the private window run probably had no userscripts. This is not confirmed.\n\n**Next steps**\n\n@villed527, could you please save an about:memory report during the climb? Do these steps:\n\n1. Open about:memory in a separate window before you load the stream.\n2. Load the stream in a fresh session.\n3. When the content process commit reaches about 10 to 20 GB, click \"Measure and save\".\n4. Attach the file to this bug.\n\nFor the profile request in comment 4, the \"Media playback\" profile is the better choice. Click **Stop Logging** when the commit reaches about 20 GB, before the system runs out of memory. If the UI does not respond at that point, the `MOZ_LOG` file fallback from comment 5 is also useful. Attach the log files to this bug.\n\n@villed527, could you please also run the clean profile test from comment 5, with no extensions? A spike happened in 2 of 4 cold starts, so please do several cold starts and give the count.",
+  "comment_count": 6,
+  "decision": "needs_info",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-12-25T15:07:48Z",
+  "fix_tags": [],
+  "issue_type": "performance",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": null,
+  "needinfo": [
+   {
+    "name": null,
+    "nick": "villed527",
+    "role": "reporter"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-28T18:23:53Z",
+  "priority": null,
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261226-080836-c57bd7",
+  "security_hold": false,
+  "see_also_add": [],
+  "severity": null,
+  "source": "daily",
+  "started_at": "2026-12-26T08:08:36+00:00",
+  "team": "media",
+  "title": "Single content process on a huya.com live stream balloons to 105 GB commit charge in ~3 min, exhausts Windows commit space and hard-hangs the OS"
+ },
+ {
+  "agent_version": "0.1.2+unknown",
+  "asked": [],
+  "blocks_add": [],
+  "bug_id": 2068806,
+  "comment": "Thanks, Garrett, for the detailed analysis in comment 4. The code confirms it, so this bug moves to Core :: Security: Process Sandboxing.\n\n**Analysis**\n\nThis is a regression from bug 2048797. 153.0 works and 153.1.0esr fails, and the esr153 backport of that change landed on 2026-08-02. The change added `SafeReadlink()`, which refuses every path under `/proc/` ([SandboxBrokerRealpath.cpp](https://searchfox.org/firefox-main/rev/76881a5ec75f46263b00a2feb9d2d513c922b342/security/sandbox/linux/broker/SandboxBrokerRealpath.cpp#69)).\n\nFor a `readlink` request on `/proc/<pid>/fd/N`, `SymlinkPermissions()` now returns no permissions. The broker then falls back to `RealPath()`, which rewrites the path to `/dev/nvhost-nvdec` ([SandboxBroker.cpp](https://searchfox.org/firefox-main/rev/76881a5ec75f46263b00a2feb9d2d513c922b342/security/sandbox/linux/broker/SandboxBroker.cpp#809)). The RDD policy allows that device since bug 1903688. In the `SANDBOX_FILE_READLINK` case, the broker then calls `readlink()` on the device node, which is not a symlink ([SandboxBroker.cpp](https://searchfox.org/firefox-main/rev/76881a5ec75f46263b00a2feb9d2d513c922b342/security/sandbox/linux/broker/SandboxBroker.cpp#969-972)). This gives the EINVAL in the log, `Failed errno -22 op readlink`. A policy denial would give EACCES instead.\n\nThe NVIDIA library `libv4l2_nvvideocodec.so` then fails with `libv4l2: error getting capabilities: Inappropriate ioctl for device`. The library is closed source, so this last step is not confirmed in code. The reporter's `LD_PRELOAD` shim, which answers only this readlink call, supports it. The tab crash comes from the reporter's own FFmpeg build (`dlclose(NULL)`), not from Firefox.\n\n**Fix direction (not tested)**\n\nKeep the `/proc` refusal in `SafeReadlink()`. In the `SANDBOX_FILE_READLINK` case, add a narrow branch for a request on the child's own `/proc/<pid>/fd/<n>`. When the `RealPath()` fallback gives a target that the policy allows, send back that resolved string instead of calling `readlink()` on it. This does no new operation on the `/proc` link, and the string names only a file that the child already has open.\n\n**Next steps**\n\n@gerard-majax, could you please look at this bug? Jed Davis wrote the change of bug 2048797 but is away. The bug keeps its link to bug 1766429, the Linux playback meta bug.",
+  "comment_count": 5,
+  "decision": "wrong_component",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-09-03T01:22:00Z",
+  "fix_tags": [],
+  "issue_type": "codec-support",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": "Core :: Security: Process Sandboxing",
+  "needinfo": [
+   {
+    "name": null,
+    "nick": "gerard-majax",
+    "role": "other"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-28T18:21:27Z",
+  "priority": null,
+  "regressed_by_add": [
+   2048797
+  ],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261226-080837-ad00c8",
+  "security_hold": false,
+  "see_also_add": [
+   1903688
+  ],
+  "severity": null,
+  "source": "daily",
+  "started_at": "2026-12-26T08:08:37+00:00",
+  "team": "media",
+  "title": "Firefox 153.1+ Now Crashes Browser Window on Video Playback (Nvidia Tegra)"
+ },
+ {
+  "agent_version": "0.1.2+unknown",
+  "asked": [
+   "registry channel values",
+   "installed audio software",
+   "recurrence context"
+  ],
+  "blocks_add": [],
+  "bug_id": 2105937,
+  "comment": "Thanks for the registry finding in comment 2.\n\n**Analysis**\n\nThe value `9E D5 81 3C` is the float 0.0158489, which is exactly -36 dB. Windows applies this saved channel volume to every stream of the firefox.exe audio session. This explains why the mixer shows 100% and a fresh profile does not help.\n\nThe Firefox tree has no code that writes a Windows session or channel volume. cubeb only scales the samples in software, in [cubeb_wasapi.cpp](https://searchfox.org/firefox-main/rev/76881a5ec75f46263b00a2feb9d2d513c922b342/media/libcubeb/src/cubeb_wasapi.cpp#3253). [WinAudioSession.cpp](https://searchfox.org/firefox-main/rev/76881a5ec75f46263b00a2feb9d2d513c922b342/widget/windows/WinAudioSession.cpp#309) sets only the session name, icon and grouping. Both files ignore the volume change events. So another program probably writes the -36 dB value, for example headset software or a per-app volume tool.\n\nThis does not yet explain two facts. ESR sounds normal on the same machine. Also, `media.cubeb.wasapi-raw` set to 2 fixed the headphones but not the speakers.\n\n**Next steps**\n\nThis bug still waits for the earlier ask in comment 1 to Tim: the profile share URLs, about:support, the ESR version and the mozregression range.\n\nTim, could you please look in `HKCU\\Software\\Microsoft\\Internet Explorer\\LowRegistry\\Audio\\PolicyConfig\\PropertyStore`? Please give the channel values of the firefox.exe entries for the speakers and for the headphones.\n\n@9cau3kwhi, could you please list the audio software on this computer? Examples are Logitech G HUB, a volume mixer tool or a voice chat app.\n\n@9cau3kwhi, could you please tell what ran or changed shortly before the -36 dB value came back?",
+  "comment_count": 3,
+  "decision": "needs_info",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-12-15T16:04:01Z",
+  "fix_tags": [],
+  "issue_type": "audio-output",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": null,
+  "needinfo": [
+   {
+    "name": null,
+    "nick": "9cau3kwhi",
+    "role": "other"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-28T18:22:42Z",
+  "priority": null,
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261226-080838-144da9",
+  "security_hold": false,
+  "see_also_add": [],
+  "severity": null,
+  "source": "daily",
+  "started_at": "2026-12-26T08:08:38+00:00",
+  "team": "media",
+  "title": "Firefox Release 162 plays media at very low volume on Windows 11"
+ },
+ {
+  "agent_version": "0.1.2+unknown",
+  "asked": [
+   "retest on Nightly 164"
+  ],
+  "blocks_add": [
+   1422891
+  ],
+  "bug_id": 2071317,
+  "comment": "**Analysis**\n\nBug 2065822 and bug 2000420 probably fix most of this report. Both fixes landed after the build in comment 0.\n\nThe profile in comment 0 is a direct play of the MKV file (Firefox 158). `AppleVTDecoder` in the RDD process decodes 1080p HEVC Main 10 in hardware with no errors. The profile does not include the content process, so it has no `MediaDecoderStateMachine` or demuxer threads.\n\n- **Slow load.** Firefox downloads about 2.7 GB before the first frame. For AAC in MKV, `SetContainerAudioCodecInfo` read every cluster to count the frames (bug 1990076). Bug 2000420 (158 Branch) removed this read, see [MatroskaDemuxer.cpp](https://searchfox.org/firefox-main/rev/9addff35c7f3439e4f05f56367d831118de2683a/dom/media/webm/MatroskaDemuxer.cpp#189).\n- **Video freezes after a seek, and audio continues.** After the seek, the profile shows a second download of about 2.2 GB. Then no video decode occurs. On macOS, `MatroskaDemuxer::CheckKeyFrameByExamineByteStream` accepted only IDR pictures as HEVC keyframes. An open-GOP x265 file has CRA pictures after the first IDR, so the demuxer skips to the end of the file. Bug 2065822 (164 Branch) now uses `H265::IsRandomAccessPoint`, see [MatroskaDemuxer.cpp](https://searchfox.org/firefox-main/rev/9addff35c7f3439e4f05f56367d831118de2683a/dom/media/webm/MatroskaDemuxer.cpp#253). H.264 is not affected, because the H.264 check also accepts non-IDR I-frames.\n- **The freeze of a few seconds after about one minute** has no explanation yet. The profile does not show it.\n\nComment 2 uses a different path: Jellyfin remuxes to HLS fMP4 for hls.js and MSE, because Firefox cannot decode the EAC3 audio. Playback stops after 2 to 6 seconds. This matches bug 2065822: on macOS, `MP4Demuxer` marked CRA samples as non-keyframes, and MSE dropped segments that start on a CRA. This fix is in 164 only, so Firefox 162 release still has the problem. Bug 2077786 (open) describes a second stall in the same Jellyfin pipeline, when the audio `tfdt` is negative. The hls.js `ReferenceError` is reported as non-fatal and probably does not cause the stall.\n\n**Next steps**\n\nSimon, could you please test the same Jellyfin MKV file on Nightly 164 or later? Please tell us if the slow load, the freeze after one minute, or the seek freeze remains.\n\nBill, could you please test the same Jellyfin video on Nightly 164 or later, with HEVC enabled? Please tell us if playback still stops after a few seconds.\n\nIf the HLS playback still stops on Nightly 164, the next step is to compare the stream with bug 2077786.",
+  "comment_count": 3,
+  "decision": "needs_info",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-09-11T13:46:57Z",
+  "fix_tags": [],
+  "issue_type": "stall-freeze",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": null,
+  "needinfo": [
+   {
+    "name": "Simon Chopin",
+    "nick": "schopin",
+    "role": "reporter"
+   },
+   {
+    "name": "Bill Mill",
+    "nick": "llimllib",
+    "role": "other"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-28T18:22:04Z",
+  "priority": "P2",
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261227-080810-692121",
+  "security_hold": false,
+  "see_also_add": [
+   2065822,
+   2000420,
+   2077786
+  ],
+  "severity": "S3",
+  "source": "daily",
+  "started_at": "2026-12-27T08:08:10+00:00",
+  "team": "media",
+  "title": "Jellyfin video playback is broken on macOS for HEVC/1080p"
+ },
+ {
+  "agent_version": "0.1.2+unknown",
+  "asked": [],
+  "blocks_add": [],
+  "bug_id": 2111204,
+  "comment": "Thanks, Oleg, for the clear steps and the code analysis. A read of the current tree confirms it.\n\n**Analysis**\n\n`WindowsSMTCProvider::LoadThumbnail()` skips every artwork entry that has no `mDataSurface` ([WindowsSMTCProvider.cpp](https://searchfox.org/firefox-main/rev/852474798f107a0988f211a7efe068a092cecf21/widget/windows/WindowsSMTCProvider.cpp#599-634)). It calls `CancelPendingStoreAsyncOperation()` and `ClearThumbnail()` only after it finds a usable surface. When no entry has a surface, nothing runs after the loop. The old thumbnail, `mThumbnailUrl` and `mProcessingUrl` stay as they were.\n\nFor a page with no Media Session metadata, `MediaStatusManager::CreateDefaultMetadata()` adds one artwork entry with only the favicon `mSrc` ([MediaStatusManager.cpp](https://searchfox.org/firefox-main/rev/852474798f107a0988f211a7efe068a092cecf21/dom/media/mediacontrol/MediaStatusManager.cpp#246)). Only `MediaMetadata::FetchArtwork()` in the content process sets `mDataSurface` ([MediaMetadata.cpp](https://searchfox.org/firefox-main/rev/852474798f107a0988f211a7efe068a092cecf21/dom/media/mediasession/MediaMetadata.cpp#296)). It runs only when the page sets artwork itself. Thus the default entry never has a surface, and the thumbnail of the earlier video stays. The same thing happens when a page sets artwork but every image fails to load.\n\nThe title changes because `SetMediaMetadata()` sets the title and artist before it calls `LoadThumbnail()`. The provider is not reset between the two videos while the first tab still has a media controller. The Linux MPRIS provider and the macOS provider clear the old artwork in this case, so the problem is specific to Windows.\n\nThe probable cause is bug 1944033, which landed on 2026-01-22 for Firefox 149. Before that change, `LoadThumbnail()` cleared the thumbnail unless the current image was in the new artwork list. This is from a read of the change, not a bisection. Bug 2027725 is another artwork problem on Linux from the same change. The path is unmodified Firefox code, so Firefox 149 and later on Windows probably show the same result.\n\n**Fix direction**\n\nIn `LoadThumbnail()`, when the loop loads no image, call `CancelPendingStoreAsyncOperation()` and `ClearThumbnail()`, and truncate `mProcessingUrl`. Keep the current image when a surface-less entry has the same URL as the current or pending image, as MPRIS does. Each artwork update first arrives without surfaces, so without this check the image can flicker. Showing the default favicon again needs a decoded surface for it, which is the topic of bug 1643102.",
+  "comment_count": 1,
+  "decision": "analyzed",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-12-28T01:56:38Z",
+  "fix_tags": [
+   "[gecko-triage:easy-fix]"
+  ],
+  "issue_type": "other",
+  "issue_type_note": "stale media controls artwork",
+  "keywords_add": [
+   "regression"
+  ],
+  "move_to": null,
+  "needinfo": [],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-28T18:26:59Z",
+  "priority": "P3",
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261228-080748-0dac83",
+  "security_hold": false,
+  "see_also_add": [
+   1944033,
+   2027725,
+   1643102
+  ],
+  "severity": "S4",
+  "source": "daily",
+  "started_at": "2026-12-28T08:07:48+00:00",
+  "team": "media",
+  "title": "Windows media controls (SMTC) keep the previous video's thumbnail when the next page provides no artwork"
+ },
+ {
+  "agent_version": "0.1.2+unknown",
+  "asked": [
+   "media profile",
+   "about:support"
+  ],
+  "blocks_add": [
+   1904915
+  ],
+  "bug_id": 2111173,
+  "comment": "Thanks for the clear steps and the toggle test.\n\n**Analysis**\n\nThe bug has no media profile or about:support yet. Bug 2099154 changed how Firefox sends the position state to Now Playing after a seek. Bug 2008968 shows a similar stall after a seek, but with Bluetooth output. This bug links to both as related bugs.\n\n**Next steps**\n\nFabio, could you please capture a profile while \"Now Playing\" is on in the menu bar, and seek until the video falls behind?\n\nPlease capture a profile:\n\n1. Open `about:logging`.\n2. Under **Log module selection**, choose **\"Media playback\"** in the **Logging preset:** drop-down.\n3. Under **Logging output**, select **\"Logging to the Firefox Profiler\"**.\n4. Click **Start Logging**.\n5. Reload the page. Then do the steps that show the problem.\n6. Click **Stop Logging**. The profile opens in the Firefox Profiler.\n7. Click **Upload Local Profile**. This is the share button.\n8. Copy the share URL. Add it to this bug.\n\nThe [instruction video](https://www.loom.com/share/24ea3a8e3a054c478de94643a0ea8620?sid=87b0ffaa-c4ea-43ce-8107-639f24b747a8) shows these steps.\n\nFabio, could you please also attach the text of `about:support`? Open `about:support`, click \"Copy text to clipboard\", and paste it into a comment.",
+  "comment_count": 3,
+  "decision": "needs_info",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-12-27T22:53:16Z",
+  "fix_tags": [],
+  "issue_type": "stall-freeze",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": null,
+  "needinfo": [
+   {
+    "name": "fabio carletti",
+    "nick": "ryuw",
+    "role": "reporter"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-28T18:26:22Z",
+  "priority": "P3",
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261228-080748-c94497",
+  "security_hold": false,
+  "see_also_add": [
+   2099154,
+   2008968
+  ],
+  "severity": "S3",
+  "source": "daily",
+  "started_at": "2026-12-28T08:07:48+00:00",
+  "team": "media",
+  "title": "[macOS] YouTube video lags behind audio after seeking when Now Playing is shown in the menu bar"
+ },
+ {
+  "agent_version": "0.1.2+unknown",
+  "asked": [],
+  "blocks_add": [],
+  "bug_id": 2109486,
+  "comment": "Thanks for the two profiles and the video links.\n\n**Analysis**\n\nThe profile in comment 5 shows that the freeze is not in the media pipeline. The video is AV1 1080p with VA-API hardware decoding (`FFmpegVideoDecoder`, `VAAPI_SURFACE`). The decoder, the `MediaDecoderStateMachine` and the audio output run without a gap during each freeze. New frames also continue to reach the compositor.\n\nThe profile has 4 freezes of 4 to 9 seconds, at 15.8 s, 38.3 s, 97.1 s and 125.5 s. In each freeze, the Wayland vsync ticks (`VsyncTimestamp`) and the composites stop. Each freeze starts while the window is fullscreen. About 1 to 2 seconds later, the window goes to the occluded state, and the page gets `visibilitychange` and `MozLayerTreeCleared`. The picture comes back after a focus change or after the window leaves fullscreen.\n\nOn Wayland, vsync comes only from the frame callbacks of the window surface ([WaylandVsyncSource.cpp](https://searchfox.org/firefox-main/rev/852474798f107a0988f211a7efe068a092cecf21/widget/gtk/WaylandVsyncSource.cpp#263)). The video is on a separate native layer, and the emulated vsync is off while such a layer is visible ([NativeLayerWayland.cpp](https://searchfox.org/firefox-main/rev/852474798f107a0988f211a7efe068a092cecf21/gfx/layers/NativeLayerWayland.cpp#246)). After 1 second with no vsync, `HiddenWindowCallback` sets the window to occluded ([WaylandVsyncSource.cpp](https://searchfox.org/firefox-main/rev/852474798f107a0988f211a7efe068a092cecf21/widget/gtk/WaylandVsyncSource.cpp#250)). Thus the occluded state is a result of the stall, not its cause.\n\nThe data does not show yet why the frame callbacks stop. There are two probable causes. Firefox can skip the root surface commit while `mRootAllLayersRendered` is false ([NativeLayerWayland.cpp](https://searchfox.org/firefox-main/rev/852474798f107a0988f211a7efe068a092cecf21/gfx/layers/NativeLayerWayland.cpp#693)), so no new frame callback is requested. Or Mutter can stop the frame callbacks for a fullscreen window with a video subsurface.\n\nRelated bugs: bug 2068017 (fullscreen freeze on GNOME Wayland with NVIDIA, audio continues) and bug 2086473 (native layer video stops in fullscreen). Bug 2084020 changes Wayland vsync to `wp_presentation` feedback. Bug 1919379 is a Windows network problem and is not related.\n\nThe regression status is not known: comment 4 says that the freeze can be older than Firefox 148.\n\n**Next steps**\n\nThis code is in the Wayland widget code, so this bug moves to Core :: Widget: Gtk. Martin, could you please look at this bug? A log with `MOZ_LOG=\"WidgetVSync:5,WidgetWayland:5,WidgetCompositor:5\"` and `WAYLAND_DEBUG=1` during a fullscreen freeze can show which of the two causes applies.",
+  "comment_count": 6,
+  "decision": "wrong_component",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-12-23T19:42:53Z",
+  "fix_tags": [],
+  "issue_type": "stall-freeze",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": "Core :: Widget: Gtk",
+  "needinfo": [
+   {
+    "name": "Martin Str\u00e1nsk\u00fd",
+    "nick": "stransky",
+    "role": "other"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-28T18:23:17Z",
+  "priority": null,
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261228-080749-52197b",
+  "security_hold": false,
+  "see_also_add": [
+   2068017,
+   2086473
+  ],
+  "severity": null,
+  "source": "daily",
+  "started_at": "2026-12-28T08:07:49+00:00",
+  "team": "media",
+  "title": "Firefox randomly is freezing for some seconds when playing videos"
+ },
+ {
+  "agent_version": "0.1.2+unknown",
+  "asked": [],
+  "blocks_add": [],
+  "bug_id": 2111127,
+  "comment": "Thanks for the testcase. The cause is in the built-in media controls, not in the media playback code, so this bug moves to Toolkit :: Video/Audio Controls.\n\n**Analysis**\n\nThe analysis comes from code reading. Nobody ran the testcase in this triage. In `showPosition()` in [videocontrols.js](https://searchfox.org/firefox-main/rev/852474798f107a0988f211a7efe068a092cecf21/toolkit/content/widgets/videocontrols.js#1334), the scrubber updates `max` only when `max` is empty or the progress moves by more than half a pixel.\n\nThe probable event sequence in attachment 9715644:\n\n1. Setting `src` fires `emptied`, then a `timeupdate`, because the old position was 50 s.\n2. During that `timeupdate`, `duration` is NaN. So `showPosition()` uses `maxCurrentTimeSeen` (50000 ms) as the duration, and sets `scrubber.max` to 50000.\n3. `loadstart` resets `maxCurrentTimeSeen`, but it is too late. `durationchange` does not call `showPosition()`.\n4. On `loadedmetadata`, the call is `showPosition(0, 600000)`. The progress ratio is 0 before and after, so the guard skips the update. `scrubber.max` stays at 50000.\n\nThe duration label updates on a separate path, so it correctly shows 10:00. A click at a fraction of the bar seeks to that fraction of 50 s. After that seek, the ratio changes a lot, `max` becomes 600000, and later clicks are correct. So `max` holds the old position, not the old duration. If the old position was 0, no `timeupdate` fires and the problem does not occur.\n\n**Fix direction**\n\nAlso update the scrubber when `this.scrubber.max != durationMs`, and keep the `!this.scrubber.max` check, because `\"\" != 0` is false in JavaScript. Resetting `maxCurrentTimeSeen` on `emptied` can also help. A mochitest such as [test_videocontrols_src_change.html](https://searchfox.org/firefox-main/rev/852474798f107a0988f211a7efe068a092cecf21/toolkit/content/tests/widgets/test_videocontrols_src_change.html) can cover the fix. Seek to a non-zero time, change `src` to a file of a different duration, then check `scrubber.max` after `loadedmetadata`.\n\nThe guard came from bug 1812694 and bug 1825773. This is a probable cause from code reading, not a bisection. Whether this is a regression is not known yet.\n\nGijs, could you please look at this bug? The current guard in `showPosition()` comes from bug 1825773.",
+  "comment_count": 3,
+  "decision": "wrong_component",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-12-27T20:12:53Z",
+  "fix_tags": [],
+  "issue_type": "web-api",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": "Toolkit :: Video/Audio Controls",
+  "needinfo": [
+   {
+    "name": null,
+    "nick": "Gijs",
+    "role": "other"
+   }
+  ],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-28T18:25:43Z",
+  "priority": null,
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261228-080749-e84c77",
+  "security_hold": false,
+  "see_also_add": [
+   1812694,
+   1825773
+  ],
+  "severity": null,
+  "source": "daily",
+  "started_at": "2026-12-28T08:07:49+00:00",
+  "team": "media",
+  "title": "Changing audio source does not update scrubber max, so first click seeks to the wrong time."
+ },
+ {
+  "agent_version": "494833cd",
+  "asked": [],
+  "blocks_add": [
+   1452683
+  ],
+  "bug_id": 2029122,
+  "comment": "Thanks, Catalin. The profile and the codec line show the cause on the ThinkPad P53.\n\n**Analysis**\n\nThe stutter comes from a slow software AV1 decode, not from the HDR overlay path. YouTube plays `av01.0.13M.10.0.110.09.16.09.0` at 3840x2160@60, 10-bit, PQ/BT.2020, and drops 3163 of 3297 frames. The Intel UHD 630 and the NVIDIA T2000 have no AV1 hardware decoder.\n\n1. In the GPU process, ffvpx logs \"Support AV_CODEC_ID_AV1 for hw decoding\". [FFmpegDecoderModule.h](https://searchfox.org/firefox-main/rev/852474798f107a0988f211a7efe068a092cecf21/dom/media/platforms/ffmpeg/FFmpegDecoderModule.h#88-147) adds AV1 to the hardware list when the ffvpx build has a D3D11VA AV1 decoder. It does not ask the GPU.\n2. `InitD3D11VADecoder` in [FFmpegVideoDecoder.cpp](https://searchfox.org/firefox-main/rev/852474798f107a0988f211a7efe068a092cecf21/dom/media/platforms/ffmpeg/FFmpegVideoDecoder.cpp#3021) checks only the color depth. It does not ask the device for an AV1 decoder profile, as the WMF path does with `CanCreateDecoder` in [DXVA2Manager.cpp](https://searchfox.org/firefox-main/rev/852474798f107a0988f211a7efe068a092cecf21/dom/media/platforms/wmf/DXVA2Manager.cpp#1247).\n3. Thus `MediaCapabilities.decodingInfo()` reports AV1 4K60 10-bit as supported, smooth and power efficient ([MediaCapabilities.cpp](https://searchfox.org/firefox-main/rev/852474798f107a0988f211a7efe068a092cecf21/dom/media/mediacapabilities/MediaCapabilities.cpp#1001-1019)). YouTube then selects the AV1 stream.\n4. At the first frame, ffvpx fails with \"Your platform doesn't support hardware accelerated AV1 decoding\". WMF refuses AV1 without DXVA, so playback goes to dav1d in the RDD process.\n5. dav1d needs about 90 ms per frame against a 16.7 ms budget, and the frame copy adds about 13.5 ms.\n\nThe same profile shows VP9 profile 2 HDR at 1440p with hardware decoding and no dropped frames. The HDR copy and the VideoProcessor conversion from comment 1 are present there. They cost GPU time, but they do not cause these drops. The original about:support (Intel UHD 620, no AV1 hardware decoder either) also shows AV1 hardware decoding as \"Supported\" and `AV1_HW_DECODE` as available.\n\nNot explained yet: the codec on the original laptop is not known. Thus the HDR versus SDR difference in comment 0 is probable but not proven. YouTube probably serves this AV1 HDR stream only to an HDR display. Also, ffvpx hardware decoding is off on Beta, so the 150.0b4 result in comment 0 does not fit this path.\n\nBug 1859368 reports a similar wrong AV1 hardware claim for the WMF check. This bug is now also in the AV1 meta bug 1452683, with the HDR meta bug 1902427.\n\n**Fix direction**\n\nIn `InitD3D11VADecoder`, ask the device for the AV1 (or VP9) decoder profile, the P010 or NV12 output and the stream size with `CanCreateDecoder`. Fail the init if the device cannot do it. Then MediaCapabilities reports `powerEfficient: false`, and the site can choose VP9. Also add AV1 to the ffvpx hardware list in the GPU process only when the device lists an AV1 decoder profile. That also corrects about:support.\n\nSeparately, `VideoData::SetVideoDataToImage` logs \"Failed to copy image data\" on every frame, also when the copy succeeds ([MediaData.cpp](https://searchfox.org/firefox-main/rev/852474798f107a0988f211a7efe068a092cecf21/dom/media/MediaData.cpp#353-359)). This is only a wrong log.",
+  "comment_count": 4,
+  "decision": "analyzed",
+  "dupe_of": null,
+  "error": false,
+  "filed": "2026-04-03T11:02:05Z",
+  "fix_tags": [],
+  "issue_type": "codec-support",
+  "issue_type_note": null,
+  "keywords_add": [],
+  "move_to": null,
+  "needinfo": [],
+  "needinfo_cleared": 0,
+  "other_bugs": [],
+  "outcome": "posted",
+  "pending_actions": null,
+  "posted": true,
+  "posted_at": "2026-12-28T19:04:12Z",
+  "priority": null,
+  "regressed_by_add": [],
+  "rejected": false,
+  "resolution": null,
+  "run_id": "local-20261228-185044-17c60d",
+  "security_hold": false,
+  "see_also_add": [
+   1859368
+  ],
+  "severity": null,
+  "source": "daily",
+  "started_at": "2026-12-28T18:50:44+00:00",
+  "team": "media",
+  "title": "[Win] YouTube videos on 4k60 with HDR have massive stutters and frame drops"
  }
 ]
