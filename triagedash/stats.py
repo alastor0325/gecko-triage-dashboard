@@ -173,6 +173,7 @@ def run_view(record: dict) -> dict:
         + (", still asks for artifacts" if reclassified else ""),
         "resolution": resolution_label(record["resolution"]),
         "move_to": component_label(record["move_to"]),
+        "move_from": component_label(record.get("move_from")),
         "comment_html": render(record["comment"]) if record["comment"] else None,
         "tags": tags(record),
         "warning": warning(record),

@@ -48,6 +48,9 @@ def test_labels():
     assert stats.component_label("Toolkit :: Media") == "Toolkit :: Media"
     v = stats.run_view(make_record(resolution="DUPLICATE", move_to="Core :: Web Audio"))
     assert (v["resolution"], v["move_to"]) == ("Duplicate", "Web Audio")
+    assert v["move_from"] is None
+    v = stats.run_view(make_record(move_from="Core :: Graphics", move_to="Core :: Web Audio"))
+    assert v["move_from"] == "Graphics"
 
 
 def test_close_kind():

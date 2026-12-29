@@ -3,6 +3,8 @@ import json
 
 from triagedash import bmo
 
+from .conftest import make_record
+
 
 def test_fetch_meta_batches_and_caches(tmp_path, monkeypatch):
     calls = []
@@ -127,3 +129,77 @@ def test_fetch_state_keeps_two_booleans_and_hides_an_unseen_bug(monkeypatch):
         },
     }
     assert "example.com" not in str(out)
+
+
+def change(when, **fields):
+    return {
+        "when": when,
+        "who": "dev@example.com",
+        "changes": [{"field_name": k, "removed": a, "added": b} for k, (a, b) in fields.items()],
+    }
+
+
+HISTORY = [
+    change("2026-12-01T10:00:00Z", component=("General", "Web Audio")),
+    change("2026-12-02T10:00:00Z", priority=("--", "P2")),
+    change(
+        "2026-12-03T10:00:00Z", product=("Firefox", "Core"), component=("Untriaged", "Graphics")
+    ),
+    change("2026-12-04T10:00:00Z", component=("Graphics", "Web Audio")),
+    change("2026-12-05T10:00:00Z", component=("Web Audio", "Graphics")),
+    change("2026-12-06T10:00:00Z", component=("Graphics", "Web Audio")),
+]
+
+
+def move_run(started_at, move_to="Core :: Web Audio", **over):
+    return make_record(**{"started_at": started_at, "move_to": move_to, "posted": True, **over})
+
+
+def test_move_origin_is_where_the_bug_was_before_the_runs_own_move():
+    now = "Core :: Web Audio"
+    # The first move to the target after the run started, not an earlier or a later one.
+    run = move_run("2026-12-04T09:00:00+00:00")
+    assert bmo.move_origin(HISTORY, now, run) == "Core :: Graphics"
+    # A move can change the product too.
+    run = move_run("2026-12-03T09:00:00+00:00", "Core :: Graphics")
+    assert bmo.move_origin(HISTORY, now, run) == "Firefox :: Untriaged"
+
+
+def test_move_origin_is_none_without_a_matching_move():
+    now = "Core :: Web Audio"
+    assert bmo.move_origin(HISTORY, now, move_run("2026-12-07T09:00:00+00:00")) is None
+    assert bmo.move_origin([], now, move_run("2026-12-01T09:00:00+00:00")) is None
+
+
+def test_fetch_origins_reads_only_new_posted_moves_of_visible_bugs(monkeypatch):
+    asked = []
+
+    def history(bug_id):
+        asked.append(bug_id)
+        return HISTORY
+
+    monkeypatch.setattr(bmo, "get_history", history)
+    at = "2026-12-04T09:00:00+00:00"
+    runs = [
+        move_run(at, run_id="new", bug_id=1),
+        move_run(at, run_id="known", bug_id=2),
+        move_run(at, run_id="unposted", bug_id=3, posted=False),
+        move_run(at, run_id="hidden", bug_id=4),
+        move_run(at, run_id="no-move", bug_id=5, move_to=None),
+    ]
+    state = {b: {"component": "Core :: Web Audio"} for b in (1, 2, 3, 5)} | {4: bmo.UNKNOWN_STATE}
+    known = {"known": "Core :: GMP", "hidden": "Core :: GMP", "gone": "Core :: GMP"}
+    out = bmo.fetch_origins(runs, state, known)
+    # A hidden bug, and a run that is no longer in the data, lose what was stored.
+    assert out == {"known": "Core :: GMP", "new": "Core :: Graphics"}
+    assert asked == [1]
+    assert "example.com" not in str(out)
+
+
+def test_get_history_reads_one_bug(monkeypatch):
+    def fake_urlopen(url, timeout):
+        assert url.endswith("/rest/bug/7/history")
+        return io.StringIO(json.dumps({"bugs": [{"id": 7, "history": HISTORY}]}))
+
+    monkeypatch.setattr(bmo.urllib.request, "urlopen", fake_urlopen)
+    assert bmo.get_history(7) == HISTORY

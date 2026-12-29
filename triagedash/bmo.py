@@ -6,6 +6,8 @@ import json
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from pathlib import Path
 
 from . import fixtags, store
@@ -77,6 +79,50 @@ def fetch_state(bug_ids: set[int]) -> dict[int, dict]:
         for b in get_bugs(bug_ids, "id,is_open,assigned_to,severity,product,component,whiteboard")
     }
     return {b: found.get(b, UNKNOWN_STATE) for b in bug_ids}
+
+
+def get_history(bug_id: int) -> list[dict]:
+    """Every change of a public bug, oldest first."""
+    with urllib.request.urlopen(f"{BASE}/{bug_id}/history", timeout=60) as resp:
+        return json.load(resp)["bugs"][0]["history"]
+
+
+def move_origin(history: list[dict], component: str, run: dict) -> str | None:
+    """The `Product :: Component` a bug was in before `run` moved it: the first move to the
+    run's target after the run started. An entry names only the fields it changed, so this
+    walks back from `component`, where the bug is now."""
+    start = datetime.fromisoformat(run["started_at"])
+    origin = None
+    after = component
+    for entry in reversed(history):
+        if datetime.fromisoformat(entry["when"]) < start:
+            break
+        removed = {c["field_name"]: c["removed"] for c in entry["changes"]}
+        product, name = after.split(" :: ", 1)
+        before = f"{removed.get('product', product)} :: {removed.get('component', name)}"
+        if before != after == run["move_to"]:
+            origin = before
+        after = before
+    return origin
+
+
+HISTORY_WORKERS = 4  # Bugzilla gives the history of one bug per request
+
+
+def fetch_origins(
+    runs: list[dict], state: dict[int, dict], known: dict[str, str]
+) -> dict[str, str]:
+    """Where each posted move started, by run id. A past move does not change, so only the
+    runs not in `known` are read. A bug an anonymous reader cannot see is left out."""
+    moves = [r for r in runs if r["move_to"] and r["posted"] and state[r["bug_id"]]["component"]]
+    new = [r for r in moves if r["run_id"] not in known]
+
+    def origin(r: dict) -> str | None:
+        return move_origin(get_history(r["bug_id"]), state[r["bug_id"]]["component"], r)
+
+    with ThreadPoolExecutor(HISTORY_WORKERS) as pool:
+        origins = known | dict(zip((r["run_id"] for r in new), pool.map(origin, new), strict=True))
+    return {r["run_id"]: origins[r["run_id"]] for r in moves if origins[r["run_id"]]}
 
 
 USER_CHUNK = 100  # names per request, to keep the URL short

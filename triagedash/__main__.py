@@ -25,6 +25,7 @@ RUNS = ROOT / "data" / "runs.json"
 PASSES = ROOT / "data" / "passes.json"
 ROTATION = ROOT / "data" / "rotation.json"
 BUG_STATE = ROOT / "data" / "bug-state.json"
+MOVES = ROOT / "data" / "moves.json"
 FIX_TAGS = ROOT / "data" / "fix-tags.json"
 # The rotation weeks kept: enough before today for one round, and the weeks ahead.
 ROTATION_BACK, ROTATION_AHEAD = timedelta(days=200), timedelta(days=60)
@@ -144,9 +145,9 @@ def ingest(args) -> None:
 
 
 def refresh(args) -> None:
-    """Fetches what changes outside the runs: the triage rotation, and whether each bug
-    is still open, unassigned, and of which severity. Runs before every build, also the
-    daily one."""
+    """Fetches what changes outside the runs: the triage rotation, the state of each bug,
+    and where the bugs that a run moved came from. Runs before every build, also the daily
+    one."""
     today = datetime.now(UTC).date()
     ics = rotation.fetch_ics()
     slots = rotation.slots(ics, today - ROTATION_BACK, today + ROTATION_AHEAD)
@@ -155,9 +156,12 @@ def refresh(args) -> None:
     store.save(
         ROTATION, {"fetched_at": datetime.now(UTC).isoformat(timespec="seconds"), "slots": slots}
     )
-    ids = {r["bug_id"] for r in store.load(RUNS, [])}
-    store.save(BUG_STATE, {str(b): v for b, v in sorted(bmo.fetch_state(ids).items())})
-    print(f"rotation: {len(slots)} weeks; state: {len(ids)} bugs")
+    runs = store.load(RUNS, [])
+    state = bmo.fetch_state({r["bug_id"] for r in runs})
+    store.save(BUG_STATE, {str(b): v for b, v in sorted(state.items())})
+    moves = bmo.fetch_origins(runs, state, store.load(MOVES, {}))
+    store.save(MOVES, moves)
+    print(f"rotation: {len(slots)} weeks; state: {len(state)} bugs; moves: {len(moves)}")
 
 
 def fetch_hackbot(args) -> None:
@@ -193,7 +197,8 @@ def page_clock(records: list[dict], now: datetime) -> datetime:
 
 
 def build(args) -> None:
-    records = store.load(RUNS, [])
+    moves = store.load(MOVES, {})
+    records = [{**r, "move_from": moves.get(r["run_id"])} for r in store.load(RUNS, [])]
     passes = store.load(PASSES, [])
     saved = store.load(ROTATION, {"fetched_at": None, "slots": []})
     state = {int(b): v for b, v in store.load(BUG_STATE, {}).items()}

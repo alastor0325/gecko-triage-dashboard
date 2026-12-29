@@ -39,6 +39,9 @@ Analyzed and in Needs info.
   All and Close / Reassign tabs) and the `regression` and `new` tags. A card (full view)
   shows all tags and the bot's timeline on the bug: every run (posted or daily), newest
   first and none folded, each with its day and time, every change and the whole comment.
+  After S/P, a run that moved the bug shows the component as "old → new"; else the newest
+  run shows the component the bug is filed in now, and "Component now" if the bug moved
+  again after the run.
   Test rounds rerun the same bugs as tests, so the page data keeps only each bug's newest
   test run. Every bug number links to Bugzilla, and each run names the agent version that
   made it (`findings.agent_version`; older runs show no version).
@@ -47,8 +50,7 @@ Analyzed and in Needs info.
   nobody is assigned to sits in the week of its newest run, in two groups: bugs the
   engineer can start work on (under a header per severity on Bugzilla now, most severe first), and bugs to
   check if they want to be involved. A bug closed on Bugzilla now is left out. A click on
-  a week opens its bugs, and a click on a bug opens its card in place, which
-  also shows the component the bug is filed in now, after S/P. Each severity section
+  a week opens its bugs, and a click on a bug opens its card in place. Each severity section
   and the Needs info section fold; Needs info starts folded.
 
 A Close / Reassign bug's category reads `Closed` when the run set a resolution, else
@@ -88,7 +90,8 @@ day. There are two kinds of run:
 and cancelled weeks are applied, and emails are never read out of the file.
 `data/bug-state.json` says whether each bug is open now, whether someone is assigned, and
 its severity and component now, from an anonymous Bugzilla read; the assignee is never kept.
-`triagedash refresh` writes both; the deploy runs it every day and on each push.
+`data/moves.json` holds the component each moved bug was in before the run moved it, by run
+id, from the bug's Bugzilla history. `triagedash refresh` writes all three; the deploy runs it every day and on each push.
 
 `data/fix-tags.json` holds the proposed whiteboard fix tags (`[gecko-triage:easy-fix]`,
 `[gecko-triage:gfb-candidate]`) from the newest `~/hackbot/pilot/fix-tags-*.jsonl`: only the
