@@ -47,7 +47,8 @@ Analyzed and in Needs info.
   nobody is assigned to sits in the week of its newest run, in two groups: bugs the
   engineer can start work on (under a header per severity on Bugzilla now, most severe first), and bugs to
   check if they want to be involved. A bug closed on Bugzilla now is left out. A click on
-  a week opens its bugs, and a click on a bug opens its card in place. Each severity section
+  a week opens its bugs, and a click on a bug opens its card in place, which
+  also shows the component the bug is filed in now, after S/P. Each severity section
   and the Needs info section fold; Needs info starts folded.
 
 A Close / Reassign bug's category reads `Closed` when the run set a resolution, else
@@ -86,7 +87,7 @@ day. There are two kinds of run:
 `js/media.ics` of mozilla/media-triage, which syncs its Google Calendar every day. Swaps
 and cancelled weeks are applied, and emails are never read out of the file.
 `data/bug-state.json` says whether each bug is open now, whether someone is assigned, and
-its severity now, from an anonymous Bugzilla read; the assignee is never kept.
+its severity and component now, from an anonymous Bugzilla read; the assignee is never kept.
 `triagedash refresh` writes both; the deploy runs it every day and on each push.
 
 `data/fix-tags.json` holds the proposed whiteboard fix tags (`[gecko-triage:easy-fix]`,

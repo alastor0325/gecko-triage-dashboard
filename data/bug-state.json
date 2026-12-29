@@ -1,168 +1,196 @@
 {
  "1119299": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1195790": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1291189": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1318196": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1321511": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1368063": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "normal"
  },
  "1387358": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1408201": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1421148": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1461110": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "1489659": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1496567": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1505305": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "1506496": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1515239": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1525000": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1526600": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1532193": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1540519": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "1550097": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1556252": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1571854": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1579595": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1588395": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1598356": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1607431": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1610259": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1614000": {
   "assigned": false,
+  "component": "Core :: Web Audio",
   "fix_tags": [
    "[gecko-triage:easy-fix]",
    "[gecko-triage:gfb-candidate]"
@@ -172,654 +200,763 @@
  },
  "1628198": {
   "assigned": false,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1639640": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "1645699": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "1652540": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1655853": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1701301": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1701808": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "1717554": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1728612": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "1731869": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "1747236": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "1756493": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1763978": {
   "assigned": true,
+  "component": "Core :: Audio/Video: GMP",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "1764862": {
   "assigned": false,
+  "component": "Core :: Performance: General",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1775552": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "1777746": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1782322": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "1785978": {
   "assigned": false,
+  "component": "Core :: Graphics: ImageLib",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "1798186": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1808039": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1808166": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "1819436": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1821102": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1825200": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1829550": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1837553": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1844489": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1846060": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1850219": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1856601": {
   "assigned": false,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "1857103": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "1858904": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1858913": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1860793": {
   "assigned": true,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "1867278": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "1869825": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1871381": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1872710": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "1881596": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "1883247": {
   "assigned": true,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "1884529": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1885268": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1885795": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "1887942": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1897302": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1900878": {
   "assigned": true,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1901116": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "1901948": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1904987": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1904990": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1905424": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1911588": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1912567": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1919300": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1923203": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1924304": {
   "assigned": false,
+  "component": "Core :: Web Audio",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "1932529": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1941303": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "1942473": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1942521": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1945316": {
   "assigned": true,
+  "component": "Core :: Web Audio",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1947948": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1950599": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1951155": {
   "assigned": false,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1955763": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "1958667": {
   "assigned": false,
+  "component": "Core :: Audio/Video: GMP",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "1963910": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1963995": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1964852": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1968406": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1968827": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1971368": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1974694": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1982387": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1982487": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "1983925": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1986118": {
   "assigned": true,
+  "component": "Core :: Web Audio",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "1986613": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "1989173": {
   "assigned": false,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2002658": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2005433": {
   "assigned": false,
+  "component": "Core :: Web Audio",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2007762": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2008586": {
   "assigned": true,
+  "component": "Core :: Web Audio",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2010680": {
   "assigned": false,
+  "component": "Core :: Graphics",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2023447": {
   "assigned": false,
+  "component": "Core :: Graphics: WebRender",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2026070": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2026835": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": true,
   "severity": "S2"
  },
  "2027717": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2029122": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2029353": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2031056": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2031609": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2032674": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2035475": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S2"
  },
  "2036437": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2037456": {
   "assigned": false,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2038065": {
   "assigned": false,
+  "component": "Core :: Web Audio",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2043916": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2045880": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2048142": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2048815": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2049170": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2049470": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2049680": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2051150": {
   "assigned": false,
+  "component": "Toolkit :: Picture-in-Picture",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2052345": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2052863": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2054318": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2055042": {
   "assigned": true,
+  "component": "Core :: Audio/Video",
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
@@ -828,204 +965,238 @@
  },
  "2055249": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2056945": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2056997": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2060839": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2064949": {
   "assigned": false,
+  "component": "Web Compatibility :: Site Reports",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2065822": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2067598": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2067925": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2068257": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2068806": {
   "assigned": false,
+  "component": "Core :: Security: Process Sandboxing",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2071042": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2071132": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2071303": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2071317": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2071559": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2073365": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2073871": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2073923": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2074228": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2074970": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2075095": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2075495": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2075849": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2075939": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2075947": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2076218": {
   "assigned": false,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2077676": {
   "assigned": true,
+  "component": "Core :: Web Audio",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2077786": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2077879": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S2"
  },
  "2078037": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2078058": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2078267": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2078820": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2079157": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
@@ -1034,216 +1205,252 @@
  },
  "2079221": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2079432": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2079645": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2079913": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2079954": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2080127": {
   "assigned": true,
+  "component": "Core :: Widget: Gtk",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2080218": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2080250": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2080317": {
   "assigned": true,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": false,
   "severity": "S2"
  },
  "2080409": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2080421": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2080458": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2080668": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2080729": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2080860": {
   "assigned": false,
+  "component": "Core :: Audio/Video: MediaStreamGraph",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2081080": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2081210": {
   "assigned": true,
+  "component": "Core :: Audio/Video: GMP",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2081238": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2081460": {
   "assigned": false,
+  "component": "Core :: Web Audio",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2081479": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2081641": {
   "assigned": true,
+  "component": "Core :: Widget: Gtk",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2081646": {
   "assigned": false,
+  "component": "Core :: Audio/Video: GMP",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2081651": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2081675": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2081761": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2082265": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S2"
  },
  "2082504": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2082607": {
   "assigned": true,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2082667": {
   "assigned": true,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2082668": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2082823": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2082849": {
   "assigned": false,
+  "component": "Core :: WebRTC: Audio/Video",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2082867": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2082877": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2082890": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2082946": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
@@ -1252,138 +1459,161 @@
  },
  "2082953": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2082956": {
   "assigned": true,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2082992": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2083015": {
   "assigned": true,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2083178": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2083226": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2083234": {
   "assigned": true,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2083269": {
   "assigned": false,
+  "component": "Core :: Graphics",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2083276": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2083307": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2083308": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2083310": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2083311": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2083336": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2083351": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2083415": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2083466": {
   "assigned": true,
+  "component": "Core :: Audio/Video: MediaStreamGraph",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2083467": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S2"
  },
  "2083517": {
   "assigned": false,
+  "component": "Core :: Graphics: ImageLib",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2083549": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2083602": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2083754": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S2"
  },
  "2083947": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
@@ -1392,6 +1622,7 @@
  },
  "2084005": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
@@ -1400,66 +1631,77 @@
  },
  "2084268": {
   "assigned": false,
+  "component": "Core :: WebRTC: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2084400": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2084563": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2084681": {
   "assigned": true,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2084711": {
   "assigned": true,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2084847": {
   "assigned": true,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2084860": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2085026": {
   "assigned": true,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2085075": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2085082": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2085130": {
   "assigned": false,
+  "component": "Core :: Web Audio",
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
@@ -1468,42 +1710,49 @@
  },
  "2085224": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2085298": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2085303": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2085349": {
   "assigned": false,
+  "component": "Core :: Audio/Video: GMP",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2085469": {
   "assigned": true,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2085486": {
   "assigned": false,
+  "component": "Core :: Layout: Scrolling and Overflow",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2085549": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
@@ -1512,12 +1761,14 @@
  },
  "2085661": {
   "assigned": true,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2085676": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
@@ -1526,66 +1777,77 @@
  },
  "2085701": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2085864": {
   "assigned": false,
+  "component": "Web Compatibility :: Site Reports",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2085877": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2085999": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2086026": {
   "assigned": true,
+  "component": "Core :: Web Audio",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2086199": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2086213": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2086251": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2086316": {
   "assigned": false,
+  "component": "Web Compatibility :: Site Reports",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2086472": {
   "assigned": false,
+  "component": "Toolkit :: UI Widgets",
   "fix_tags": [],
   "open": true,
   "severity": "--"
  },
  "2086607": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Recording",
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
@@ -1594,324 +1856,378 @@
  },
  "2086659": {
   "assigned": false,
+  "component": "Core :: Widget: Gtk",
   "fix_tags": [],
   "open": false,
   "severity": "S2"
  },
  "2086778": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2086852": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2086858": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2087144": {
   "assigned": false,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2087188": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2087195": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2087196": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2087246": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2087455": {
   "assigned": false,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2087461": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2087609": {
   "assigned": false,
+  "component": "Core :: Web Audio",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2087725": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2087741": {
   "assigned": false,
+  "component": "Core :: Audio/Video: GMP",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2087824": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2087875": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2087878": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2087904": {
   "assigned": true,
+  "component": "Core :: Storage: Quota Manager",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2087988": {
   "assigned": true,
+  "component": "Core :: Web Audio",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2088006": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2088116": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2088156": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2088159": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2088735": {
   "assigned": false,
+  "component": "Core :: Audio/Video: GMP",
   "fix_tags": [],
   "open": false,
   "severity": "S2"
  },
  "2088736": {
   "assigned": false,
+  "component": "Core :: Audio/Video: GMP",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2088738": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2088741": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2088780": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2088881": {
   "assigned": false,
+  "component": "Core :: Audio/Video: MediaStreamGraph",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2088962": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2089034": {
   "assigned": true,
+  "component": "Core :: Widget: Gtk",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2089046": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2089217": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": false,
   "severity": "S2"
  },
  "2089277": {
   "assigned": false,
+  "component": "Core :: DOM: Service Workers",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2089494": {
   "assigned": false,
+  "component": "Core :: Graphics",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2089495": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2089552": {
   "assigned": true,
+  "component": "Core :: Widget: Gtk",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2089990": {
   "assigned": false,
+  "component": "Core :: Web Speech",
   "fix_tags": [],
   "open": true,
   "severity": "--"
  },
  "2090148": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2090315": {
   "assigned": false,
+  "component": "Core :: Audio/Video: GMP",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2090426": {
   "assigned": false,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2090431": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2090573": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2090627": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2091071": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2091184": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2091293": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2091322": {
   "assigned": false,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2091358": {
   "assigned": true,
+  "component": "Core :: Graphics: WebRender",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2091372": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2091493": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2091783": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2091791": {
   "assigned": false,
+  "component": "Core :: Web Audio",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2091874": {
   "assigned": false,
+  "component": "Core :: Web Audio",
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
@@ -1920,264 +2236,308 @@
  },
  "2091879": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2091993": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2092061": {
   "assigned": false,
+  "component": "Core :: Widget: Gtk",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2092413": {
   "assigned": false,
+  "component": "Core :: Widget: Gtk",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2092415": {
   "assigned": true,
+  "component": "Core :: Security: Process Sandboxing",
   "fix_tags": [],
   "open": false,
   "severity": "S2"
  },
  "2092453": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2092756": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2092977": {
   "assigned": false,
+  "component": "Core :: Web Audio",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2093002": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2093003": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2093511": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2093728": {
   "assigned": true,
+  "component": "Core :: Audio/Video: MediaStreamGraph",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2093825": {
   "assigned": false,
+  "component": "Core :: Audio/Video: MediaStreamGraph",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2094090": {
   "assigned": false,
+  "component": "Core :: Web Audio",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2094494": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2094495": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2094497": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2094590": {
   "assigned": true,
+  "component": "Core :: SQLite and Embedded Database Bindings",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2094669": {
   "assigned": false,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2094782": {
   "assigned": true,
+  "component": "Core :: DOM: Performance APIs",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2094933": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2095017": {
   "assigned": true,
+  "component": "Core :: DOM: Events",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2095073": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2095185": {
   "assigned": false,
+  "component": "Core :: Graphics: Canvas2D",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2095288": {
   "assigned": true,
+  "component": "Core :: Web Audio",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2095362": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2095914": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2096003": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2096189": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2096283": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2096481": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2096538": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2096611": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2096807": {
   "assigned": true,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2096808": {
   "assigned": false,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2096811": {
   "assigned": true,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2096816": {
   "assigned": false,
+  "component": "Core :: Web Audio",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2096836": {
   "assigned": true,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2096837": {
   "assigned": true,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2096838": {
   "assigned": true,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2096839": {
   "assigned": true,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2096852": {
   "assigned": false,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2096854": {
   "assigned": true,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2096912": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
@@ -2186,42 +2546,49 @@
  },
  "2096925": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2097259": {
   "assigned": true,
+  "component": "Core :: Audio/Video: MediaStreamGraph",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2097321": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2097784": {
   "assigned": true,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2097785": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2098075": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2098437": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
@@ -2230,24 +2597,28 @@
  },
  "2098456": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2098500": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2098505": {
   "assigned": false,
+  "component": null,
   "fix_tags": [],
   "open": false,
   "severity": null
  },
  "2098552": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
@@ -2256,6 +2627,7 @@
  },
  "2098554": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [
    "[gecko-triage:easy-fix]",
    "[gecko-triage:gfb-candidate]"
@@ -2265,132 +2637,154 @@
  },
  "2098571": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2098659": {
   "assigned": false,
+  "component": "Core :: Graphics: WebRender",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2098751": {
   "assigned": true,
+  "component": "Core :: Layout: Text and Fonts",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2098846": {
   "assigned": false,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2099037": {
   "assigned": true,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": false,
   "severity": "S2"
  },
  "2099051": {
   "assigned": false,
+  "component": "Core :: Graphics",
   "fix_tags": [],
   "open": true,
   "severity": "--"
  },
  "2099154": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2099271": {
   "assigned": false,
+  "component": null,
   "fix_tags": [],
   "open": false,
   "severity": null
  },
  "2099857": {
   "assigned": false,
+  "component": "Core :: Audio/Video: GMP",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2100007": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2100410": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2100526": {
   "assigned": false,
+  "component": "Core :: JavaScript: GC",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2100705": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2100706": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2100707": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2100817": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2101187": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2101246": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2101295": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2101361": {
   "assigned": true,
+  "component": "Core :: Privacy: Anti-Tracking",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2101363": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2101474": {
   "assigned": false,
+  "component": "Core :: Web Audio",
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
@@ -2399,90 +2793,105 @@
  },
  "2101592": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2101718": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2101868": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2101882": {
   "assigned": false,
+  "component": "Core :: Audio/Video: GMP",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2102050": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2102407": {
   "assigned": false,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2102619": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2102772": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2102790": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2103182": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2103203": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2103258": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2103475": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2103604": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2103643": {
   "assigned": true,
+  "component": "Core :: Audio/Video",
   "fix_tags": [
    "[gecko-triage:easy-fix]",
    "[gecko-triage:gfb-candidate]"
@@ -2492,228 +2901,266 @@
  },
  "2103770": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2103920": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2103921": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2103926": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2104037": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2104127": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2104350": {
   "assigned": true,
+  "component": "Core :: Graphics",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2104569": {
   "assigned": true,
+  "component": "Core :: Widget: Gtk",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2104600": {
   "assigned": false,
+  "component": "Core :: Graphics: WebRender",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2104619": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2104672": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2104705": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2104818": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2104912": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2104940": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2104969": {
   "assigned": false,
+  "component": "Core :: WebRTC: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2105037": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2105046": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S2"
  },
  "2105100": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2105172": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2105238": {
   "assigned": false,
+  "component": "Testing :: Mozbase",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2105268": {
   "assigned": false,
+  "component": "Core :: Graphics: WebRender",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2105308": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2105310": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2105323": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2105367": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2105624": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2105695": {
   "assigned": false,
+  "component": "Core :: Widget: Gtk",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2105858": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2105937": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2105951": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2106258": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2106346": {
   "assigned": true,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": false,
   "severity": "S3"
  },
  "2106585": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2106586": {
   "assigned": false,
+  "component": "Core :: Graphics",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2106628": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2106713": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2107035": {
   "assigned": true,
+  "component": "Core :: Web Audio",
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
@@ -2722,36 +3169,42 @@
  },
  "2107401": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2107414": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2107445": {
   "assigned": false,
+  "component": "Core :: Audio/Video: MediaStreamGraph",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2107851": {
   "assigned": true,
+  "component": "Core :: Widget: Gtk",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2107967": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2107978": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
@@ -2760,144 +3213,168 @@
  },
  "2108098": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2108114": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2108176": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2108420": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S4"
  },
  "2108424": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2108455": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2108515": {
   "assigned": false,
+  "component": "Core :: Web Speech",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2108572": {
   "assigned": false,
+  "component": "Core :: Audio/Video: cubeb",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2108594": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2108785": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2108796": {
   "assigned": true,
+  "component": "Core :: Graphics: WebRender",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2108845": {
   "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "S4"
  },
  "2108951": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2109180": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2109393": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2109486": {
   "assigned": false,
+  "component": "Core :: Widget: Gtk",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2109668": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2110138": {
   "assigned": true,
+  "component": "Core :: Widget: Gtk",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2110166": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S2"
  },
  "2110214": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2110292": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2111127": {
   "assigned": false,
+  "component": "Toolkit :: Video/Audio Controls",
   "fix_tags": [],
   "open": true,
   "severity": "--"
  },
  "2111173": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2111204": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
@@ -2906,6 +3383,7 @@
  },
  "2111478": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
@@ -2914,12 +3392,14 @@
  },
  "2111505": {
   "assigned": false,
+  "component": "Core :: Audio/Video",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2111656": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [
    "[gecko-triage:easy-fix]"
   ],
@@ -2927,37 +3407,43 @@
   "severity": "S4"
  },
  "2111735": {
-  "assigned": false,
+  "assigned": true,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2111736": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "2111737": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": false,
   "severity": "--"
  },
  "2111738": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "733293": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"
  },
  "971269": {
   "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
   "severity": "S3"

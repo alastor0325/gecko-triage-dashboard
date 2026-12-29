@@ -44,8 +44,8 @@ def test_category():
 def test_labels():
     assert stats.resolution_label("INCOMPLETE") == "Incomplete"
     assert stats.resolution_label(None) is None
-    assert stats.move_label("Core :: Web Audio") == "Web Audio"
-    assert stats.move_label("Toolkit :: Media") == "Toolkit :: Media"
+    assert stats.component_label("Core :: Web Audio") == "Web Audio"
+    assert stats.component_label("Toolkit :: Media") == "Toolkit :: Media"
     v = stats.run_view(make_record(resolution="DUPLICATE", move_to="Core :: Web Audio"))
     assert (v["resolution"], v["move_to"]) == ("Duplicate", "Web Audio")
 

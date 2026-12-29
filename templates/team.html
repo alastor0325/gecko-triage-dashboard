@@ -429,11 +429,13 @@ const niChip = ni => {
 // A see-also entry: a bug link, an http(s) link, or plain text (never a script URL).
 const seeAlso = v => typeof v === "number" ? bug(v) : /^https?:\/\//i.test(v) ? link(esc(v), esc(v)) : esc(v);
 // One row per change, most harmful first. Rows that take the bug off the team are red.
-function changes(r) {
+// `component` is where the bug is filed now, not a change.
+function changes(r, component) {
   const rows = [
     r.resolution && ["Closed", `${esc(r.resolution)}${r.dupe_of ? " of " + bug(r.dupe_of) : ""}`, true],
     r.move_to && ["Reassigned", `to ${esc(r.move_to)}`, true],
     (r.severity || r.priority) && ["S/P", esc([r.severity, r.priority].filter(Boolean).join(" / "))],
+    component && ["Component", esc(component)],
     r.needinfo.length && ["Needinfo", r.needinfo.map(niChip).join("")],
     r.needinfo_cleared && ["Needinfo cleared", `${r.needinfo_cleared === 1 ? "the request to the bot" : `${r.needinfo_cleared} requests to the bot`}, answered here`],
     r.asked.length && ["Asked for", esc(r.asked.join(", "))],
@@ -443,8 +445,8 @@ function changes(r) {
     r.keywords_add.length && ["Keywords", esc(r.keywords_add.join(", "))],
     ...r.other_bugs.map(o => ["Meta bug", `${bugList(o.blocks_add)}, added to ${bug(o.bug_id)}`]),
   ].filter(Boolean);
-  const all = rows.length ? rows : [["Changes", "comment only, no field change"]];
-  return `<dl class="changes">${all.map(([k, v, harm]) => `<dt${harm ? ' class="harm"' : ""}>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
+  if (rows.length === (component ? 1 : 0)) rows.unshift(["Changes", "comment only, no field change"]);
+  return `<dl class="changes">${rows.map(([k, v, harm]) => `<dt${harm ? ' class="harm"' : ""}>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
 }
 
 // A security bug keeps no title in the data; the page marks it in place of the title.
@@ -486,7 +488,8 @@ function card(b, index, total) {
 }
 // What the card shows under its title: the filing, any notice, and the bot's timeline:
 // every run in the period, newest first, each with every change and its whole comment.
-function cardBody(b) {
+// The Calendar also gives `component`, which only the newest run shows.
+function cardBody(b, component) {
   // What happened to the run on Bugzilla: a link to the posted comment, or the review result.
   // Hackbot keeps no comment id, so its applied runs link to the bug, not the comment.
   const anchor = e => e.comment_count ? `#c${e.comment_count}` : "";
@@ -501,7 +504,7 @@ function cardBody(b) {
   };
   const notice = e => e.warning ? `<p class="notice">${esc(NOTICES[e.warning](e))}</p>` : "";
   const security = b.security ? `<p class="notice">This is a security bug. gecko-triage triaged it and put it in a security group, so this page does not show its title or analysis.</p>` : "";
-  const entry = e => `<li><div class="when">${esc(dayLabel(e.started_at))} ${time(e.started_at)} · ${esc(e.decision)} · ${esc(e.issue_type)}${source(e)}${e.agent_version ? ` · agent ${esc(e.agent_version)}` : ""}${outcome(e)}</div>${changes(e)}
+  const entry = (e, i) => `<li><div class="when">${esc(dayLabel(e.started_at))} ${time(e.started_at)} · ${esc(e.decision)} · ${esc(e.issue_type)}${source(e)}${e.agent_version ? ` · agent ${esc(e.agent_version)}` : ""}${outcome(e)}</div>${changes(e, i === 0 && component)}
     ${e.comment_html ? `<div class="comment">${e.comment_html}</div>` : ""}</li>`;
   return `${b.filed ? `<p class="card-meta">Filed ${date(b.filed)} · ${waited(b.filed, b.first_run)}</p>` : ""}
     ${security}${b.runs.map(notice).filter(Boolean).join("")}
@@ -581,7 +584,7 @@ function calPanel(w) {
       const open = state.calBug === b.bug_id;
       return `<li class="k-${k}"><button type="button" class="cal-bug${open ? " is-open" : ""}" data-cal-bug="${b.bug_id}" aria-expanded="${open}" aria-controls="calcard-${b.bug_id}">
         <span class="id">${b.bug_id}</span><span class="t">${esc(titleOf(b))}</span>${fixTag(b, "short")}</button>
-        ${open ? `<div class="cal-card" id="calcard-${b.bug_id}">${cardId(b)}${cardBody(b)}</div>` : ""}</li>`;
+        ${open ? `<div class="cal-card" id="calcard-${b.bug_id}">${cardId(b)}${cardBody(b, b.component)}</div>` : ""}</li>`;
     };
     if (!list.length) return "";
     const label = `${esc(CAT[k].label)} · ${list.length}<span class="why">${why}</span>`;

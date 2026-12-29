@@ -52,22 +52,29 @@ def fetch_visible(bug_ids: set[int]) -> set[int]:
 
 NOBODY = "nobody@mozilla.org"
 # A bug with no known state: the Calendar leaves it out.
-UNKNOWN_STATE = {"open": False, "assigned": False, "severity": None, "fix_tags": []}
+UNKNOWN_STATE = {
+    "open": False,
+    "assigned": False,
+    "severity": None,
+    "component": None,
+    "fix_tags": [],
+}
 
 
 def fetch_state(bug_ids: set[int]) -> dict[int, dict]:
-    """Whether each bug is open now, whether someone is assigned to it, its severity now,
-    and which gecko-triage fix tags its whiteboard has. Only a boolean is kept for the
-    assignee, never the account. A bug an anonymous reader cannot see counts as closed, so
-    the page never lists it."""
+    """Whether each bug is open now, whether someone is assigned to it, its severity and
+    component now, and which gecko-triage fix tags its whiteboard has. Only a boolean is kept
+    for the assignee, never the account. A bug an anonymous reader cannot see counts as
+    closed, so the page never lists it."""
     found = {
         b["id"]: {
             "open": b["is_open"],
             "assigned": b["assigned_to"] != NOBODY,
             "severity": b["severity"],
+            "component": f"{b['product']} :: {b['component']}",
             "fix_tags": fixtags.posted(b.get("whiteboard")),
         }
-        for b in get_bugs(bug_ids, "id,is_open,assigned_to,severity,whiteboard")
+        for b in get_bugs(bug_ids, "id,is_open,assigned_to,severity,product,component,whiteboard")
     }
     return {b: found.get(b, UNKNOWN_STATE) for b in bug_ids}
 

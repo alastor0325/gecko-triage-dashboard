@@ -53,9 +53,9 @@ def resolution_label(resolution: str | None) -> str | None:
     return resolution.capitalize() if resolution else None
 
 
-def move_label(move_to: str | None) -> str | None:
-    """The component a bug moved to, without the product when that is Core."""
-    return move_to.removeprefix("Core :: ") if move_to else None
+def component_label(component: str | None) -> str | None:
+    """A `Product :: Component` name, without the product when that is Core."""
+    return component.removeprefix("Core :: ") if component else None
 
 
 def close_action(record: dict) -> str | None:
@@ -73,7 +73,7 @@ def close_kind(record: dict) -> str | None:
     if record["resolution"]:
         return resolution_label(record["resolution"])
     if record["move_to"]:
-        return f"Reassigned to {move_label(record['move_to'])}"
+        return f"Reassigned to {component_label(record['move_to'])}"
     return None
 
 
@@ -172,7 +172,7 @@ def run_view(record: dict) -> dict:
         "decision": decision_label(record["decision"])
         + (", still asks for artifacts" if reclassified else ""),
         "resolution": resolution_label(record["resolution"]),
-        "move_to": move_label(record["move_to"]),
+        "move_to": component_label(record["move_to"]),
         "comment_html": render(record["comment"]) if record["comment"] else None,
         "tags": tags(record),
         "warning": warning(record),

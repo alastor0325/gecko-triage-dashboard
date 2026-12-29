@@ -86,20 +86,44 @@ def test_fetch_state_keeps_two_booleans_and_hides_an_unseen_bug(monkeypatch):
             "is_open": True,
             "assigned_to": "nobody@mozilla.org",
             "severity": "S2",
+            "product": "Core",
+            "component": "Audio/Video: Playback",
             "whiteboard": "[gecko-triage:easy-fix] [other]",
         },
-        {"id": 2, "is_open": True, "assigned_to": "dev@example.com", "severity": "--"},
+        {
+            "id": 2,
+            "is_open": True,
+            "assigned_to": "dev@example.com",
+            "severity": "--",
+            "product": "Toolkit",
+            "component": "Video/Audio Controls",
+        },
     ]
-    monkeypatch.setattr(bmo, "get_bugs", lambda ids, fields: found)
+    asked = []
+    monkeypatch.setattr(bmo, "get_bugs", lambda ids, fields: asked.append(fields) or found)
     out = bmo.fetch_state({1, 2, 3})
+    assert {"product", "component"} <= set(asked[0].split(","))
     assert out == {
         1: {
             "open": True,
             "assigned": False,
             "severity": "S2",
+            "component": "Core :: Audio/Video: Playback",
             "fix_tags": ["[gecko-triage:easy-fix]"],
         },
-        2: {"open": True, "assigned": True, "severity": "--", "fix_tags": []},
-        3: {"open": False, "assigned": False, "severity": None, "fix_tags": []},
+        2: {
+            "open": True,
+            "assigned": True,
+            "severity": "--",
+            "component": "Toolkit :: Video/Audio Controls",
+            "fix_tags": [],
+        },
+        3: {
+            "open": False,
+            "assigned": False,
+            "severity": None,
+            "component": None,
+            "fix_tags": [],
+        },
     }
     assert "example.com" not in str(out)

@@ -219,6 +219,7 @@ def build(args) -> None:
             {
                 **b,
                 **state.get(b["bug_id"], bmo.UNKNOWN_STATE),
+                "component": stats.component_label(state.get(b["bug_id"], {}).get("component")),
                 "fix": fixtags.shown(
                     fixtags.proposal(b["runs"][0]["fix_tags"], fix.get(b["bug_id"])),
                     state.get(b["bug_id"], {}),
