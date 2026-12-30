@@ -3414,7 +3414,7 @@
   "severity": "S3"
  },
  "2111736": {
-  "assigned": false,
+  "assigned": true,
   "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
@@ -3428,10 +3428,10 @@
   "severity": "--"
  },
  "2111738": {
-  "assigned": false,
+  "assigned": true,
   "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S3"
  },
  "733293": {
