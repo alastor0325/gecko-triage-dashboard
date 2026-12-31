@@ -52,7 +52,7 @@
   "assigned": false,
   "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S3"
  },
  "1421148": {
@@ -73,7 +73,7 @@
   "assigned": false,
   "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S3"
  },
  "1496567": {
@@ -101,7 +101,7 @@
   "assigned": false,
   "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S3"
  },
  "1525000": {
@@ -3155,7 +3155,7 @@
   "assigned": false,
   "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S3"
  },
  "2107035": {
@@ -3330,6 +3330,13 @@
   "open": true,
   "severity": "S3"
  },
+ "2109788": {
+  "assigned": false,
+  "component": "Core :: Audio/Video: cubeb",
+  "fix_tags": [],
+  "open": true,
+  "severity": "S2"
+ },
  "2110138": {
   "assigned": true,
   "component": "Core :: Widget: Gtk",
@@ -3432,6 +3439,31 @@
   "component": "Core :: Audio/Video: Web Codecs",
   "fix_tags": [],
   "open": false,
+  "severity": "S3"
+ },
+ "2112388": {
+  "assigned": false,
+  "component": "Core :: Audio/Video: Web Codecs",
+  "fix_tags": [
+   "[gecko-triage:easy-fix]"
+  ],
+  "open": true,
+  "severity": "S3"
+ },
+ "2112521": {
+  "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
+  "fix_tags": [
+   "[gecko-triage:easy-fix]"
+  ],
+  "open": true,
+  "severity": "S4"
+ },
+ "2112655": {
+  "assigned": false,
+  "component": "Core :: Audio/Video: MediaStreamGraph",
+  "fix_tags": [],
+  "open": true,
   "severity": "S3"
  },
  "733293": {
