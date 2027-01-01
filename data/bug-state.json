@@ -59,7 +59,7 @@
   "assigned": false,
   "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S3"
  },
  "1461110": {
@@ -136,14 +136,14 @@
   "assigned": false,
   "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S3"
  },
  "1556252": {
   "assigned": false,
   "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S3"
  },
  "1571854": {
@@ -185,7 +185,7 @@
   "assigned": false,
   "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S3"
  },
  "1614000": {
@@ -216,7 +216,7 @@
   "assigned": false,
   "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S4"
  },
  "1652540": {
@@ -262,7 +262,7 @@
   "severity": "S4"
  },
  "1731869": {
-  "assigned": false,
+  "assigned": true,
   "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
   "open": true,
@@ -3405,7 +3405,7 @@
   "severity": "S3"
  },
  "2111656": {
-  "assigned": false,
+  "assigned": true,
   "component": "Core :: Audio/Video: Playback",
   "fix_tags": [
    "[gecko-triage:easy-fix]"
@@ -3465,6 +3465,48 @@
   "fix_tags": [],
   "open": true,
   "severity": "S3"
+ },
+ "2112752": {
+  "assigned": false,
+  "component": "Core :: Networking",
+  "fix_tags": [],
+  "open": true,
+  "severity": "--"
+ },
+ "2112769": {
+  "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
+  "fix_tags": [],
+  "open": true,
+  "severity": "S4"
+ },
+ "2112829": {
+  "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
+ "2112834": {
+  "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
+  "fix_tags": [],
+  "open": false,
+  "severity": "--"
+ },
+ "2112900": {
+  "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
+ "2112999": {
+  "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
+  "fix_tags": [],
+  "open": true,
+  "severity": "S4"
  },
  "733293": {
   "assigned": false,
