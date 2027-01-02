@@ -378,5 +378,10 @@
   "at": "2027-01-01T08:12:34Z",
   "selected": 16,
   "team": "media"
+ },
+ {
+  "at": "2027-01-02T08:12:35Z",
+  "selected": 9,
+  "team": "media"
  }
 ]

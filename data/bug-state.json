@@ -328,7 +328,7 @@
   "assigned": false,
   "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S3"
  },
  "1808039": {
@@ -363,14 +363,14 @@
   "assigned": false,
   "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S3"
  },
  "1829550": {
   "assigned": false,
   "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S3"
  },
  "1837553": {
@@ -391,7 +391,7 @@
   "assigned": false,
   "component": "Core :: Audio/Video: Playback",
   "fix_tags": [],
-  "open": true,
+  "open": false,
   "severity": "S3"
  },
  "1850219": {
@@ -3507,6 +3507,30 @@
   "fix_tags": [],
   "open": true,
   "severity": "S4"
+ },
+ "2113199": {
+  "assigned": false,
+  "component": "Core :: Audio/Video: Recording",
+  "fix_tags": [
+   "[gecko-triage:easy-fix]",
+   "[gecko-triage:gfb-candidate]"
+  ],
+  "open": true,
+  "severity": "S3"
+ },
+ "2113245": {
+  "assigned": false,
+  "component": "Core :: Web Speech",
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
+ },
+ "2113363": {
+  "assigned": false,
+  "component": "Core :: Audio/Video: Playback",
+  "fix_tags": [],
+  "open": true,
+  "severity": "S3"
  },
  "733293": {
   "assigned": false,
